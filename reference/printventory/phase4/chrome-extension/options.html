@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Printventory Watcher Options</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      color: #333;
+      max-width: 520px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+    .brand { text-align: center; margin-bottom: 16px; }
+    .brand img { width: 96px; height: 96px; border-radius: 16px; }
+    h1 { font-size: 18px; margin: 10px 0 12px; }
+    h2 { font-size: 14px; margin: 20px 0 8px; color: #222; }
+    .hint { font-size: 13px; color: #666; line-height: 1.45; margin: 0 0 10px; }
+    .how ol { margin: 8px 0 0; padding-left: 1.25em; color: #444; font-size: 13px; line-height: 1.5; }
+    .how li { margin: 4px 0; }
+    label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .field { margin: 16px 0; }
+    code { font-size: 12px; word-break: break-all; }
+    button {
+      padding: 8px 14px;
+      background: #2d2d2d;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background: #3d3d3d; }
+    button.secondary { background: #666; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .folder-status { margin-top: 8px; font-size: 13px; }
+    .folder-status.ok { color: #2d7a2d; }
+    .folder-status.warn { color: #b26b00; }
+    .folder-status.err { color: #c9302c; }
+    .path-box {
+      margin: 10px 0;
+      padding: 10px 12px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <img src="icon128.png" alt="Printventory">
+    <h1>Printventory Watcher</h1>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="how hint">
+    <ol>
+      <li>This extension does <strong>not</strong> open or edit <code>printventory.db</code>. Chrome blocks that folder (“system files”).</li>
+      <li>When you add a page or download a model, the extension writes a small inbox file to <code>Downloads/PrintventoryInbox</code>.</li>
+      <li>The Printventory app watches that folder, imports the file into your library, and updates the database itself.</li>
+    </ol>
+  </div>
+
+  <div class="path-box">
+    <div>Inbox folder: <code id="downloadsInbox">…</code></div>
+    <div style="margin-top:6px">Database (app only — not used by the extension): <code id="dataDir">…</code></div>
+  </div>
+
+  <p class="hint">No setup required. Keep Printventory installed; it imports on launch and about every minute while open.</p>
+
+  <h2>Optional silent folder</h2>
+  <p class="hint">To avoid inbox files showing in the browser Downloads list, you can grant access to <code>Downloads/Printventory</code> once. Click Choose, then select the <strong>Printventory</strong> folder (created automatically under Downloads).</p>
+  <div class="field">
+    <div class="row">
+      <button type="button" id="chooseFolder">Choose Downloads/Printventory</button>
+      <button type="button" id="clearFolder" class="secondary">Clear</button>
+    </div>
+    <p class="folder-status" id="folderStatus">Loading…</p>
+  </div>
+
+  <h2>Usage</h2>
+  <p class="hint">Use the toolbar popup on a model page to confirm title/designer. Downloads from supported sites are queued automatically. STL, OBJ, and 3MF are queued from any site.</p>
+
+  <div class="field">
+    <label>
+      <input type="checkbox" id="extensionDebug">
+      <span>Debug logging (verbose — open DevTools)</span>
+    </label>
+  </div>
+  <script src="debug.js"></script>
+  <script src="paths.js"></script>
+  <script src="folder-handle.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

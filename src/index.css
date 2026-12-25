@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-700: #252a3a;
+  --color-surface-800: #1a1e2b;
+  --color-surface-900: #141722;
+  --color-surface-950: #0f1117;
+
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #cbd5e1;
+  --color-ink-300: #94a3b8;
+  --color-ink-400: #64748b;
+  --color-ink-500: #475569;
+  --color-ink-700: #334155;
+  --color-ink-900: #0f172a;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    @apply bg-surface-50 text-ink-900 dark:bg-surface-950 dark:text-ink-100;
+    margin: 0;
+  }
+
+  /* Custom slim scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-surface-200 dark:bg-surface-700;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-300 dark:bg-ink-500;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/85 dark:bg-surface-900/85 backdrop-blur-md border border-surface-200 dark:border-surface-700/70;
+}
+
+.card-surface {
+  @apply bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700/70 rounded-xl shadow-xs;
+}
+
+.input-field {
+  @apply w-full rounded-lg border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-950 px-3 py-2 text-sm text-ink-900 dark:text-ink-100 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-3.5 py-2 text-sm font-medium text-white shadow-xs hover:bg-brand-600 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition cursor-pointer;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 px-3.5 py-2 text-sm font-medium text-ink-700 dark:text-ink-200 hover:bg-surface-100 dark:hover:bg-surface-700 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition cursor-pointer;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-500 dark:text-ink-300 hover:bg-surface-100 dark:hover:bg-surface-800 hover:text-ink-900 dark:hover:text-ink-100 transition cursor-pointer;
+}

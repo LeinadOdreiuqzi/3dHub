@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "3DHub Web Clipper",
+  "version": "1.0.0",
+  "description": "Guarda modelos de Printables, MakerWorld, Thingiverse, Thangs, Cults3D y MyMiniFactory directo en tu app web 3DHub en 1 clic.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_title": "Guardar en 3DHub",
+    "default_popup": "popup.html"
+  }
+}
