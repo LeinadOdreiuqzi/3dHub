@@ -22,6 +22,7 @@ import { FilamentInventory } from './components/workshop/FilamentInventory';
 import { PrinterProfiles } from './components/workshop/PrinterProfiles';
 import { WorkshopStats } from './components/workshop/WorkshopStats';
 import { TutorialView } from './components/tutorial/TutorialView';
+import { HomeView } from './components/home/HomeView';
 import type { ProjectStatus } from './types/models';
 
 type WorkshopTab = 'calculator' | 'filaments' | 'printers' | 'stats';
@@ -31,7 +32,7 @@ function AppShell() {
   const { showToast } = useToast();
 
   const [ready, setReady] = useState(false);
-  const [activeSection, setActiveSection] = useState<NavSection>('hub');
+  const [activeSection, setActiveSection] = useState<NavSection>('home');
   const [viewMode, setViewMode] = useState<'kanban' | 'gallery'>('kanban');
   const [workshopTab, setWorkshopTab] = useState<WorkshopTab>('calculator');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
@@ -227,6 +228,12 @@ function AppShell() {
             <div className="py-20 text-center text-sm text-ink-400">
               Inicializando biblioteca local de 3DHub...
             </div>
+          ) : activeSection === 'home' ? (
+            <HomeView
+              counts={counts}
+              onNavigate={setActiveSection}
+              onNewProject={() => openQuickCreate(null)}
+            />
           ) : activeSection === 'hub' ? (
             <>
               <MultiPortalSearch

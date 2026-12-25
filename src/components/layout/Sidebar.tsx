@@ -4,6 +4,7 @@ import {
   Compass,
   Download,
   FolderKanban,
+  Home,
   Moon,
   Plus,
   Sun,
@@ -11,7 +12,7 @@ import {
 } from 'lucide-react';
 import type { ThemeMode } from '../../hooks/useTheme';
 
-export type NavSection = 'hub' | 'projects' | 'workshop' | 'tutorial';
+export type NavSection = 'home' | 'hub' | 'projects' | 'workshop' | 'tutorial';
 
 interface SidebarProps {
   activeSection: NavSection;
@@ -44,6 +45,12 @@ export function Sidebar({
     icon: React.ComponentType<{ className?: string }>;
     badge?: number | string;
   }[] = [
+    {
+      id: 'home',
+      label: 'Inicio',
+      description: 'Resumen y flujo 3D',
+      icon: Home,
+    },
     {
       id: 'hub',
       label: 'Hub y Atajos',

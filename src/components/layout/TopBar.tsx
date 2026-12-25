@@ -12,6 +12,10 @@ interface TopBarProps {
 }
 
 const SECTION_TITLES: Record<NavSection, { title: string; subtitle: string }> = {
+  home: {
+    title: 'Inicio',
+    subtitle: 'Resumen rápido y flujo de trabajo de tu taller 3D',
+  },
   hub: {
     title: 'Hub de Búsqueda y Atajos',
     subtitle: 'Busca en múltiples portales 3D a la vez y accede rápido a tus recursos',
