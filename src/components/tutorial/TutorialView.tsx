@@ -10,9 +10,11 @@ import {
   Clipboard,
   Compass,
   Download,
+  ExternalLink,
   FileText,
   FolderKanban,
   HelpCircle,
+  Printer,
   Puzzle,
   Sparkles,
   Wrench,
@@ -40,26 +42,30 @@ interface GuideStep {
 const CHECKLIST_STORAGE_KEY = '3dhub-tutorial-checklist';
 
 const STARTER_TASKS = [
-  { id: 'search', label: 'Hacer tu primera búsqueda multi-portal en el Hub' },
+  { id: 'search', label: 'Hacer tu primera búsqueda multi-portal en el Hub (incluye Creality Cloud)' },
   { id: 'project', label: 'Crear un proyecto pegando un enlace y una portada con Ctrl+V' },
-  { id: 'bom', label: 'Agregar piezas 3D o tornillos en la pestaña BOM de un proyecto' },
-  { id: 'viewer', label: 'Arrastrar un archivo .stl o .3mf y probar el Visor 3D' },
-  { id: 'printer', label: 'Configurar el tamaño de cama de tu impresora en Taller' },
-  { id: 'backup', label: 'Probar el botón de Respaldo (.json o .zip)' },
+  { id: 'bom', label: 'Agregar piezas 3D o tornillos en la pestaña Piezas / BOM' },
+  { id: 'viewer', label: 'Subir un .stl, .3mf o .cxprj y probar el Visor 3D + "Abrir en Creality Print"' },
+  { id: 'printer', label: 'Configurar tu impresora Creality (cama y IP web opcional) en Taller → Impresoras' },
+  { id: 'backup', label: 'Probar Respaldo y datos locales (.json o .zip)' },
 ];
 
 const FAQS = [
   {
+    q: '¿Cómo abro mis modelos directamente en Creality Print en 1 clic?',
+    a: 'Como 3DHub es una app web, usa la asociación de Windows + Chrome/Edge: 1) En Windows asocia .stl, .3mf y .cxprj con Creality Print (Clic derecho → Abrir con → Creality Print → Siempre). 2) En 3DHub pulsa "Abrir en Creality Print" en un archivo; en el aviso de descarga del navegador haz clic derecho y activa "Abrir siempre archivos de este tipo". Desde ese momento se abrirán solos en Creality Print.',
+  },
+  {
     q: '¿Dónde se guardan mis proyectos y archivos 3D?',
-    a: 'Todo se guarda localmente dentro de tu navegador (IndexedDB). No necesitas cuentas ni pagar servidores, y la app sigue funcionando incluso sin internet. Si usas varios dispositivos, puedes llevar tus datos con un respaldo .json o .zip.',
+    a: 'Todo se guarda localmente en tu navegador (IndexedDB). No necesitas cuentas ni pagar servidores, y funciona incluso sin internet. Para mover tus datos entre PC y celular o guardar una copia segura, usa "Respaldo y datos locales" (.json o .zip).',
   },
   {
     q: 'Al buscar en varios portales a la vez solo se abre una pestaña, ¿por qué?',
-    a: 'Por seguridad, Chrome/Edge suele bloquear múltiples ventanas emergentes la primera vez. Permite "ventanas emergentes" para la dirección de 3DHub o usa los enlaces directos que aparecen justo debajo de la barra de búsqueda.',
+    a: 'Por seguridad, Chrome y Edge bloquean múltiples pestañas emergentes la primera vez. Permite "ventanas emergentes" para 3DHub en el ícono de la barra de direcciones, o haz clic directo en los accesos individuales que aparecen debajo del buscador.',
   },
   {
     q: '¿Qué diferencia hay entre el respaldo .json y el .zip?',
-    a: 'El respaldo .json es muy liviano y guarda proyectos, enlaces, portadas, BOM, bitácora, atajos, filamentos e impresoras. El respaldo .zip incluye todo eso más todos los archivos .stl, .3mf y .gcode que hayas subido.',
+    a: 'El respaldo .json es muy liviano y guarda proyectos, enlaces, portadas, BOM, bitácora, atajos, filamentos e impresoras. El respaldo .zip incluye todo eso más todos los archivos .stl, .3mf, .cxprj y .gcode que hayas subido.',
   },
   {
     q: '¿Cómo instalo 3DHub como app en mi PC o celular?',
@@ -97,14 +103,14 @@ export function TutorialView({ onNavigate, onNewProject, onOpenBackup }: Tutoria
       id: 'hub',
       number: '01',
       title: 'Buscar en múltiples portales y usar atajos',
-      subtitle: 'Encuentra modelos en segundos sin repetir la búsqueda en 5 pestañas',
+      subtitle: 'Encuentra modelos en segundos sin repetir la búsqueda pestaña por pestaña',
       icon: Compass,
       highlights: [
-        'Escribe lo que quieres imprimir una sola vez en el Buscador Multi-Portal (ej: "soporte auriculares").',
+        'Escribe lo que quieres imprimir una sola vez en "Buscador Multi-Portal 3D" (Printables, MakerWorld, Creality Cloud, Thangs, Thingiverse, Cults3D, Yeggi y MyMiniFactory).',
         'Activa o desactiva portales tocando sus etiquetas, o usa los presets rápidos: Favoritos, Gratis o Todos.',
-        'Personaliza el panel inferior con tus propias páginas 3D, calculadoras o guías de calibración; puedes reordenarlas y marcarlas como favoritas.',
+        'Personaliza el panel inferior con tus páginas, calculadoras o guías; puedes filtrarlas por categoría, marcarlas como favoritas y reordenarlas con las flechas.',
       ],
-      tip: 'Si ya encontraste un modelo navegando, pega su enlace en la barra "Captura rápida por enlace" del Hub para crear el proyecto en 1 clic.',
+      tip: 'Si ya encontraste un modelo navegando, pega su URL en "Captura rápida por enlace" debajo del buscador para crear el proyecto en 1 clic.',
       actionLabel: 'Ir al Hub',
       onAction: () => onNavigate('hub'),
     },
@@ -112,15 +118,15 @@ export function TutorialView({ onNavigate, onNewProject, onOpenBackup }: Tutoria
       id: 'projects',
       number: '02',
       title: 'Organizar proyectos en Kanban y Galería',
-      subtitle: 'De idea suelta a pieza terminada, con múltiples links y portada rápida',
+      subtitle: 'De idea suelta a pieza terminada, con múltiples enlaces y portada instantánea',
       icon: FolderKanban,
       highlights: [
-        'Al pegar una URL de Printables, MakerWorld, Thingiverse, Thangs, Cults3D o MyMiniFactory, 3DHub detecta automáticamente la plataforma y sugiere el título.',
-        'Pega cualquier imagen directamente con Ctrl+V dentro de "Nuevo proyecto" o de la ficha del proyecto para ponerle portada sin descargarla.',
-        'Arrastra tarjetas entre columnas en el tablero Kanban (Idea → Por preparar → En cola → Imprimiendo → Terminado) o usa el selector rápido en móvil.',
-        'Un mismo proyecto puede agrupar varios enlaces de distintas webs dentro de la pestaña "Resumen y Enlaces".',
+        'Al pegar una URL de Printables, MakerWorld, Creality Cloud, Thingiverse, Thangs, Cults3D o MyMiniFactory, 3DHub detecta automáticamente la plataforma y sugiere el título.',
+        'Pega cualquier imagen directamente con Ctrl+V dentro de "Nuevo proyecto" o de la ficha abierta para usarla como portada sin descargarla.',
+        'Arrastra tarjetas entre columnas en Kanban (Idea → Por preparar → En cola → Imprimiendo → Terminado) o usa el selector rápido en cada tarjeta desde el celular.',
+        'Dentro de "Resumen y Enlaces" puedes sumar varios links de distintas webs a un mismo proyecto y pulsar "Guardar cambios" cuando edites sus datos.',
       ],
-      tip: 'Usa los filtros superiores en Proyectos para buscar por material (PLA, PETG, TPU, Resina), prioridad, portal o etiquetas.',
+      tip: 'Usa la barra de filtros en Proyectos para combinar texto, material (PLA, PETG, TPU, Resina), prioridad, portal y etiquetas (y presiona Esc para cerrar cualquier ficha).',
       actionLabel: 'Crear un proyecto',
       onAction: onNewProject,
     },
@@ -128,59 +134,60 @@ export function TutorialView({ onNavigate, onNewProject, onOpenBackup }: Tutoria
       id: 'bom',
       number: '03',
       title: 'Lista de piezas y hardware extra (BOM)',
-      subtitle: 'Controla qué falta imprimir y qué tornillos o imanes necesitas',
+      subtitle: 'Controla qué falta imprimir y qué tornillos o imanes necesitas comprar',
       icon: CheckSquare,
       highlights: [
-        'Abre cualquier proyecto y entra en la pestaña "Piezas / BOM".',
-        'Separa elementos en tres tipos: Pieza 3D (partes a imprimir), Hardware / Insumo (tornillos M3, imanes, rodamientos) y Tarea (lijar, pegar, pintar).',
-        'Define cantidades (ej: ×4) y ve marcando cada ítem; la tarjeta del proyecto mostrará una barra de progreso automática.',
+        'Abre cualquier proyecto y selecciona la pestaña "Piezas / BOM".',
+        'Clasifica cada ítem como Pieza 3D (partes a imprimir), Hardware / Insumo (tornillos M3, imanes, insertos) o Tarea (lijar, pegar, pintar).',
+        'Indica la cantidad (ej: ×4) y marca cada elemento al completarlo; la tarjeta mostrará una barra de progreso automática.',
       ],
-      tip: 'Ideal para proyectos complejos que combinan modelos de varias páginas y ferretería externa.',
+      tip: 'Ideal para proyectos multi-pieza que mezclan modelos de distintas páginas y ferretería externa.',
       actionLabel: 'Ver mis proyectos',
       onAction: () => onNavigate('projects'),
     },
     {
       id: 'viewer3d',
       number: '04',
-      title: 'Archivos locales y Visor 3D (.stl, .3mf y .gcode)',
-      subtitle: 'Inspecciona tus mallas en 3D y verifica si entran en tu cama',
+      title: 'Archivos locales y Visor 3D (.stl, .3mf, .cxprj y .gcode)',
+      subtitle: 'Inspecciona tus mallas en 3D y verifica si entran en tu cama de impresión',
       icon: Box,
       highlights: [
-        'En la pestaña "Archivos y 3D" de un proyecto, arrastra archivos .stl, .3mf o .gcode para guardarlos localmente en tu navegador.',
-        'Pulsa "Ver 3D" para rotar y hacer zoom sobre el modelo, alternar modo Wireframe, cambiar el color del filamento y activar la cuadrícula de cama de tu impresora.',
-        'El visor calcula automáticamente las medidas X × Y × Z mm y el volumen aproximado, y te avisa en rojo si la pieza supera el tamaño de tu impresora.',
-        'Si subes un archivo .gcode, 3DHub extrae automáticamente el slicer, tiempo estimado, gramos y altura de capa.',
+        'En la pestaña "Archivos y 3D" de un proyecto, arrastra archivos .stl, .3mf, .cxprj (proyectos de Creality Print) o .gcode para guardarlos localmente en tu navegador.',
+        'Pulsa "Ver 3D" en cualquier .stl o .3mf para rotar y acercar el modelo, activar Wireframe, cambiar el color del filamento y ver la cuadrícula real de tu cama.',
+        'El visor mide automáticamente la pieza (X × Y × Z mm y volumen aproximado) y muestra un aviso rojo si excede el tamaño de tu impresora.',
+        'Si subes un .gcode, 3DHub lee automáticamente el slicer, tiempo estimado, gramos y altura de capa.',
       ],
-      tip: 'Presiona "Usar como portada" en la barra inferior del Visor 3D para tomar una foto exacta del modelo y asignarla al proyecto.',
+      tip: 'Pulsa "Usar como portada" en la barra inferior del Visor 3D para sacar una foto del modelo y asignarla como miniatura del proyecto.',
     },
     {
-      id: 'log-workshop',
+      id: 'creality',
       number: '05',
-      title: 'Bitácora de impresión y Herramientas de Taller',
-      subtitle: 'Registra parámetros aprendidos, calcula costos y controla tus bobinas',
-      icon: Wrench,
+      title: 'Enlazar 3DHub con Creality Print e impresoras Creality',
+      subtitle: 'Abre tus modelos directo en Creality Print en 1 clic y accede al panel Wi-Fi',
+      icon: Printer,
       highlights: [
-        'En la pestaña "Bitácora" de cada proyecto guarda si la impresión salió bien o falló, boquilla, altura de capa, relleno, soportes, tiempo, gramos y notas.',
-        'Si vinculas una bobina de tu inventario al registrar una impresión, 3DHub descuenta automáticamente los gramos usados del peso restante.',
-        'En la sección Taller tienes Calculadora de costos (filamento + electricidad + margen de fallos + ganancia), Inventario de filamentos, Perfiles de impresora y Estadísticas.',
+        'Paso A (Windows — solo una vez): haz clic derecho sobre cualquier .stl, .3mf o .cxprj → Abrir con → Elegir otra aplicación → Creality Print → Siempre.',
+        'Paso B (Chrome / Edge — solo una vez): en un proyecto abre "Archivos y 3D" y pulsa "Abrir en Creality Print"; en la descarga del navegador haz clic derecho y activa "Abrir siempre archivos de este tipo".',
+        'Desde ese momento, cada clic en "Abrir en Creality Print" dentro de 3DHub abrirá el archivo directamente en Creality Print.',
+        'Si tu impresora Creality tiene Wi-Fi (K1, K1C, K1 Max, Ender-3 V3, Nebula/Sonic Pad), guarda su IP local en Taller → Impresoras (ej: http://192.168.1.50) para abrir su cámara y panel web en 1 clic desde cada proyecto.',
       ],
-      tip: 'Configura el tamaño real de cama y consumo (Watts) de tu impresora en Taller → Impresoras para que tanto el Visor 3D como la Calculadora usen tus datos.',
-      actionLabel: 'Abrir Taller',
+      tip: 'En Taller → Impresoras incluimos presets rápidos de Creality (K1/K1C, K1 Max, Ender-3 V3 y Creality Hi) y botón de lápiz para editar tu impresora principal.',
+      actionLabel: 'Configurar mi impresora',
       onAction: () => onNavigate('workshop'),
     },
     {
-      id: 'backup-extension',
+      id: 'log-workshop',
       number: '06',
-      title: 'Respaldos y Extensión de Chrome (Web Clipper)',
-      subtitle: 'Protege tu biblioteca y guarda modelos desde internet en 1 clic',
-      icon: Puzzle,
+      title: 'Bitácora técnica, Taller, Respaldos y Extensión Chrome',
+      subtitle: 'Registra parámetros, calcula costos, protege tus datos y captura desde la web',
+      icon: Wrench,
       highlights: [
-        'Usa "Respaldo y datos locales" en la barra lateral para descargar una copia en .json (rápida) o .zip (con todos tus .stl/.3mf) y restaurarla cuando quieras.',
-        'La carpeta extension/ del repositorio incluye la extensión "3DHub Web Clipper" para Chrome y Edge.',
-        'Para instalarla: abre chrome://extensions, activa "Modo de desarrollador", pulsa "Cargar descomprimida" y selecciona la carpeta extension/.',
-        'En el popup de la extensión pega la URL de tu 3DHub (por ejemplo tu link de Vercel) y guarda cualquier página 3D en 1 clic.',
+        'En la pestaña "Bitácora" anota resultado (Éxito/Parcial/Falló), material, boquilla, capa, relleno, soportes, tiempo, gramos y notas; si eliges una bobina, descuenta los gramos automáticamente.',
+        'En Taller tienes Calculadora de costos (filamento + luz + margen de fallos + ganancia), Inventario de filamentos, Impresoras y Estadísticas.',
+        'En "Respaldo y datos locales" descarga copias en .json (rápida) o .zip (con todos tus archivos .stl/.3mf/.cxprj/.gcode) y restáuralas con opción Fusionar o Reemplazar.',
+        'Para capturar páginas 3D en 1 clic desde Chrome/Edge, carga la carpeta extension/ del repositorio en chrome://extensions (Modo desarrollador → Cargar descomprimida); ya apunta a tu web en Vercel.',
       ],
-      tip: 'Al importar un respaldo puedes elegir "Fusionar" para no perder tus proyectos actuales o "Reemplazar" para restaurar todo desde cero.',
+      tip: 'Haz un respaldo .zip cada cierto tiempo si guardas muchos modelos locales y piensas limpiar datos del navegador.',
       actionLabel: 'Abrir Respaldo',
       onAction: onOpenBackup,
     },
@@ -197,10 +204,10 @@ export function TutorialView({ onNavigate, onNewProject, onOpenBackup }: Tutoria
               Guía interactiva de 3DHub
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900 dark:text-ink-50">
-              Domina tu flujo de impresión 3D en 5 minutos
+              Domina tu flujo de impresión 3D con Creality Print en 5 minutos
             </h3>
             <p className="text-sm text-ink-500 dark:text-ink-300 leading-relaxed">
-              3DHub une todo el recorrido de tus proyectos en un solo lugar: buscar modelos en varias webs, guardar ideas con portada y enlaces, preparar piezas y tornillos, inspeccionar archivos 3D y registrar tus resultados.
+              3DHub une todo el recorrido de tus proyectos en un solo lugar: buscar modelos en múltiples portales, guardar ideas con portada y enlaces, preparar piezas y tornillos, inspeccionar archivos 3D, abrirlos en Creality Print y registrar tus resultados.
             </p>
           </div>
 
@@ -222,7 +229,7 @@ export function TutorialView({ onNavigate, onNewProject, onOpenBackup }: Tutoria
             { icon: Compass, label: '1. Descubrir', desc: 'Buscador multi-portal' },
             { icon: Clipboard, label: '2. Capturar', desc: 'URL + portada Ctrl+V' },
             { icon: FolderKanban, label: '3. Organizar', desc: 'Kanban + BOM' },
-            { icon: Box, label: '4. Ver en 3D', desc: 'STL / 3MF y medidas' },
+            { icon: Box, label: '4. Ver en 3D', desc: 'STL / 3MF y Creality' },
             { icon: FileText, label: '5. Imprimir', desc: 'Bitácora + costos' },
           ].map((flow) => {
             const Icon = flow.icon;
@@ -410,16 +417,26 @@ export function TutorialView({ onNavigate, onNewProject, onOpenBackup }: Tutoria
                 </kbd>
               </div>
               <div className="flex items-center justify-between gap-2 rounded-lg bg-surface-50 dark:bg-surface-950 px-3 py-2 border border-surface-200/70 dark:border-surface-800">
-                <span>Mover tarjeta en Kanban (PC)</span>
-                <span className="font-semibold text-brand-500">Arrastrar y soltar</span>
+                <span>Cerrar ventanas o ficha abierta</span>
+                <kbd className="rounded bg-surface-200 dark:bg-surface-800 px-2 py-0.5 font-mono text-[11px] font-semibold">
+                  Esc
+                </kbd>
               </div>
               <div className="flex items-center justify-between gap-2 rounded-lg bg-surface-50 dark:bg-surface-950 px-3 py-2 border border-surface-200/70 dark:border-surface-800">
-                <span>Subir modelos 3D al proyecto</span>
-                <span className="font-semibold text-brand-500">.stl · .3mf · .gcode</span>
+                <span>Formatos admitidos</span>
+                <span className="font-semibold text-brand-500">.stl · .3mf · .cxprj · .gcode</span>
               </div>
               <div className="flex items-center justify-between gap-2 rounded-lg bg-surface-50 dark:bg-surface-950 px-3 py-2 border border-surface-200/70 dark:border-surface-800">
-                <span>Respaldo con archivos incluidos</span>
-                <span className="font-semibold text-brand-500">Exportar .ZIP</span>
+                <span>Enviar archivo a Creality Print</span>
+                <span className="inline-flex items-center gap-1 font-semibold text-brand-500">
+                  <ExternalLink className="h-3 w-3" /> 1 clic
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-lg bg-surface-50 dark:bg-surface-950 px-3 py-2 border border-surface-200/70 dark:border-surface-800">
+                <span>Extensión Web Clipper (Chrome)</span>
+                <span className="inline-flex items-center gap-1 font-semibold text-brand-500">
+                  <Puzzle className="h-3 w-3" /> extension/
+                </span>
               </div>
             </div>
           </div>

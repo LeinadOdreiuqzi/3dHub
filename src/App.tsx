@@ -216,8 +216,6 @@ function AppShell() {
         <TopBar
           activeSection={activeSection}
           onChangeSection={setActiveSection}
-          globalQuery={filters.query}
-          onGlobalQueryChange={(query) => setFilters((prev) => ({ ...prev, query }))}
           onNewProject={() => openQuickCreate(null)}
           onOpenBackup={() => setBackupModalOpen(true)}
           theme={theme}
@@ -329,6 +327,7 @@ function AppShell() {
 
       {selectedProject && (
         <ProjectDetailDrawer
+          key={selectedProject.project.id}
           item={selectedProject}
           filaments={filaments}
           printers={printers}

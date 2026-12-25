@@ -22,8 +22,9 @@ describe('urlExtractor (ported from Printventory)', () => {
     expect(res.canonicalHref).toBe('https://www.printables.com/model/123456-gridfinity-bin-2x3');
   });
 
-  it('detects Thingiverse, Thangs, Cults3D, and MyMiniFactory', () => {
+  it('detects Thingiverse, Creality Cloud, Thangs, Cults3D, and MyMiniFactory', () => {
     expect(parseModelUrl('https://www.thingiverse.com/thing:763622').platform).toBe('thingiverse');
+    expect(parseModelUrl('https://www.crealitycloud.com/model-detail/65b123456789abcdef012345').platform).toBe('crealitycloud');
     expect(parseModelUrl('https://thangs.com/designer/user/3d-model/cable-holder-987654').platform).toBe('thangs');
     expect(parseModelUrl('https://cults3d.com/en/3d-model/gadget/desk-organizer').suggestedTitle).toBe('Desk Organizer');
     expect(parseModelUrl('https://www.myminifactory.com/object/3d-print-mini-planter-44321').suggestedTitle).toBe('Mini Planter');

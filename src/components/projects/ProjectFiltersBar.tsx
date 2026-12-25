@@ -106,7 +106,7 @@ export function ProjectFiltersBar({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2">
         <div className="relative sm:col-span-2 lg:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-ink-400" />
           <input
@@ -114,7 +114,7 @@ export function ProjectFiltersBar({
             value={filters.query}
             onChange={(e) => onFiltersChange({ ...filters, query: e.target.value })}
             placeholder="Buscar título, notas, diseñador, etiqueta..."
-            className="input-field pl-8 py-1.5 text-xs"
+            className="input-field pl-9 py-1.5 text-xs"
           />
         </div>
 
@@ -166,7 +166,21 @@ export function ProjectFiltersBar({
           ))}
         </select>
 
-        {viewMode === 'gallery' ? (
+        <select
+          value={filters.tag}
+          onChange={(e) => onFiltersChange({ ...filters, tag: e.target.value })}
+          className="input-field py-1.5 text-xs"
+          aria-label="Filtrar por etiqueta"
+        >
+          <option value="all">Etiqueta: Todas</option>
+          {allTags.map((t) => (
+            <option key={t} value={t}>
+              #{t}
+            </option>
+          ))}
+        </select>
+
+        {viewMode === 'gallery' && (
           <select
             value={filters.status}
             onChange={(e) =>
@@ -179,20 +193,6 @@ export function ProjectFiltersBar({
             {PROJECT_STATUSES.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.label}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <select
-            value={filters.tag}
-            onChange={(e) => onFiltersChange({ ...filters, tag: e.target.value })}
-            className="input-field py-1.5 text-xs"
-            aria-label="Filtrar por etiqueta"
-          >
-            <option value="all">Etiqueta: Todas</option>
-            {allTags.map((t) => (
-              <option key={t} value={t}>
-                #{t}
               </option>
             ))}
           </select>

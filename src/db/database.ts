@@ -51,6 +51,29 @@ export function ensureSeeded(): Promise<void> {
 
       if (shortcutCount === 0) {
         await db.shortcuts.bulkPut(DEFAULT_SHORTCUTS);
+      } else {
+        // Non-destructive migration: add Creality Cloud / Creality Print shortcuts once for existing users
+        const migrationKey = '3dhub-migrated-creality-v1';
+        let alreadyMigrated = false;
+        try {
+          alreadyMigrated = localStorage.getItem(migrationKey) === '1';
+        } catch {
+          // ignore storage errors
+        }
+        if (!alreadyMigrated) {
+          const crealityDefaults = DEFAULT_SHORTCUTS.filter(
+            (s) => s.id === 'portal-crealitycloud' || s.id === 'tool-crealityprint'
+          );
+          for (const item of crealityDefaults) {
+            const exists = await db.shortcuts.get(item.id);
+            if (!exists) await db.shortcuts.put(item);
+          }
+          try {
+            localStorage.setItem(migrationKey, '1');
+          } catch {
+            // ignore storage errors
+          }
+        }
       }
       if (printerCount === 0) {
         await db.printers.bulkPut(DEFAULT_PRINTERS);

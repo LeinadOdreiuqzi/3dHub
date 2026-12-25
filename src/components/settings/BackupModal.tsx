@@ -29,6 +29,10 @@ export function BackupModal({ onClose }: BackupModalProps) {
   const { showToast } = useToast();
 
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
     if (navigator.storage?.estimate) {
       navigator.storage
         .estimate()
@@ -41,7 +45,8 @@ export function BackupModal({ onClose }: BackupModalProps) {
         .then(setPersisted)
         .catch(() => {});
     }
-  }, []);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   const handleExportJson = async () => {
     setBusy(true);
@@ -91,7 +96,12 @@ export function BackupModal({ onClose }: BackupModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="card-surface w-full max-w-lg overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-surface-200 dark:border-surface-700/70">
           <div className="flex items-center gap-2">
@@ -159,7 +169,7 @@ export function BackupModal({ onClose }: BackupModalProps) {
                   Respaldo completo (.zip)
                 </span>
                 <span className="text-[11px] font-normal text-ink-400">
-                  Incluye además todos tus archivos .stl, .3mf y .gcode guardados.
+                  Incluye además todos tus archivos .stl, .3mf, .cxprj y .gcode guardados.
                 </span>
               </button>
             </div>

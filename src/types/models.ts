@@ -7,6 +7,7 @@ export type MaterialType = 'PLA' | 'PETG' | 'TPU' | 'ABS' | 'ASA' | 'Resina' | '
 export type PlatformId =
   | 'printables'
   | 'makerworld'
+  | 'crealitycloud'
   | 'thingiverse'
   | 'thangs'
   | 'cults3d'
@@ -21,7 +22,7 @@ export type PrintOutcome = 'exito' | 'fallo' | 'parcial';
 
 export type ShortcutCategory = 'repositorio' | 'herramienta' | 'referencia';
 
-export type ModelFileFormat = 'stl' | '3mf' | 'gcode';
+export type ModelFileFormat = 'stl' | '3mf' | 'gcode' | 'cxprj';
 
 export interface Project {
   id: string;
@@ -148,6 +149,7 @@ export interface PrinterProfile {
   bedZMm: number;
   nozzleMm: number;
   wattsAvg: number;
+  webUrl?: string;
   isDefault: boolean;
   notes?: string;
   createdAt: string;

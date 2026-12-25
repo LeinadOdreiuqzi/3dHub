@@ -38,10 +38,10 @@ export function ShortcutsPanel({ shortcuts }: ShortcutsPanelProps) {
   };
 
   const handleMove = async (item: Shortcut, direction: -1 | 1) => {
-    const idx = sorted.findIndex((s) => s.id === item.id);
+    const idx = filtered.findIndex((s) => s.id === item.id);
     const swapIdx = idx + direction;
-    if (idx < 0 || swapIdx < 0 || swapIdx >= sorted.length) return;
-    const other = sorted[swapIdx];
+    if (idx < 0 || swapIdx < 0 || swapIdx >= filtered.length) return;
+    const other = filtered[swapIdx];
     await db.transaction('rw', db.shortcuts, async () => {
       await db.shortcuts.update(item.id, { order: other.order });
       await db.shortcuts.update(other.id, { order: item.order });
@@ -88,8 +88,7 @@ export function ShortcutsPanel({ shortcuts }: ShortcutsPanelProps) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-        {filtered.map((item) => {
-          const globalIndex = sorted.findIndex((s) => s.id === item.id);
+        {filtered.map((item, filteredIndex) => {
           return (
             <div
               key={item.id}
@@ -150,7 +149,7 @@ export function ShortcutsPanel({ shortcuts }: ShortcutsPanelProps) {
                 <div className="flex items-center gap-0.5">
                   <button
                     type="button"
-                    disabled={globalIndex <= 0}
+                    disabled={filteredIndex <= 0}
                     onClick={() => handleMove(item, -1)}
                     className="p-1 rounded text-ink-400 hover:text-ink-100 disabled:opacity-30 cursor-pointer"
                     title="Subir orden"
@@ -159,7 +158,7 @@ export function ShortcutsPanel({ shortcuts }: ShortcutsPanelProps) {
                   </button>
                   <button
                     type="button"
-                    disabled={globalIndex >= sorted.length - 1}
+                    disabled={filteredIndex >= filtered.length - 1}
                     onClick={() => handleMove(item, 1)}
                     className="p-1 rounded text-ink-400 hover:text-ink-100 disabled:opacity-30 cursor-pointer"
                     title="Bajar orden"

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { db } from '../../db/database';
 import { createId } from '../../lib/format';
@@ -23,6 +23,14 @@ export function ShortcutModal({ initial, nextOrder, onClose }: ShortcutModalProp
   const [isFavorite, setIsFavorite] = useState(initial?.isFavorite ?? false);
   const [isFreeFriendly, setIsFreeFriendly] = useState(initial?.isFreeFriendly ?? true);
   const { showToast } = useToast();
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +64,12 @@ export function ShortcutModal({ initial, nextOrder, onClose }: ShortcutModalProp
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="card-surface w-full max-w-md p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-bold text-ink-900 dark:text-ink-50">

@@ -1,12 +1,10 @@
-import { BookOpen, Box, Download, Moon, Plus, Search, Sun } from 'lucide-react';
+import { BookOpen, Box, Download, Moon, Plus, Sun } from 'lucide-react';
 import type { ThemeMode } from '../../hooks/useTheme';
 import type { NavSection } from './Sidebar';
 
 interface TopBarProps {
   activeSection: NavSection;
   onChangeSection: (section: NavSection) => void;
-  globalQuery: string;
-  onGlobalQueryChange: (value: string) => void;
   onNewProject: () => void;
   onOpenBackup: () => void;
   theme: ThemeMode;
@@ -35,8 +33,6 @@ const SECTION_TITLES: Record<NavSection, { title: string; subtitle: string }> = 
 export function TopBar({
   activeSection,
   onChangeSection,
-  globalQuery,
-  onGlobalQueryChange,
   onNewProject,
   onOpenBackup,
   theme,
@@ -59,20 +55,7 @@ export function TopBar({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          {activeSection === 'projects' && (
-            <div className="relative hidden md:block w-64">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
-              <input
-                type="search"
-                value={globalQuery}
-                onChange={(e) => onGlobalQueryChange(e.target.value)}
-                placeholder="Filtrar proyectos..."
-                className="input-field pl-9 py-1.5"
-              />
-            </div>
-          )}
-
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => onChangeSection('tutorial')}

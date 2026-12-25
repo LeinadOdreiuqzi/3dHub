@@ -33,9 +33,10 @@ export function KanbanBoard({
     e.preventDefault();
     setDragOverCol(null);
     const projectId = e.dataTransfer.getData('text/3dhub-project-id');
-    if (projectId) {
-      onStatusChange(projectId, targetStatus);
-    }
+    if (!projectId) return;
+    const current = items.find((it) => it.project.id === projectId);
+    if (current && current.project.status === targetStatus) return;
+    onStatusChange(projectId, targetStatus);
   };
 
   return (
@@ -50,9 +51,12 @@ export function KanbanBoard({
               e.preventDefault();
               if (dragOverCol !== col.id) setDragOverCol(col.id);
             }}
-            onDragLeave={() => {
-              if (dragOverCol === col.id) setDragOverCol(null);
+            onDragLeave={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null) && dragOverCol === col.id) {
+                setDragOverCol(null);
+              }
             }}
+            onDragEnd={() => setDragOverCol(null)}
             onDrop={(e) => handleDrop(e, col.id)}
             className={`snap-start w-[290px] sm:w-[305px] shrink-0 rounded-2xl border p-3 transition flex flex-col gap-3 min-h-[340px] ${
               isOver

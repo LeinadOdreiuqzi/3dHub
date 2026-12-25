@@ -57,13 +57,22 @@ export function MultiPortalSearch({ shortcuts, onQuickCaptureUrl }: MultiPortalS
     for (const portal of activePortals) {
       if (!portal.searchUrlTemplate) continue;
       const targetUrl = buildSearchUrl(portal.searchUrlTemplate, trimmed);
-      const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
-      if (win) opened++;
+      // Do not pass 'noopener' in features string because modern browsers return null even on success
+      const win = window.open(targetUrl, '_blank');
+      if (win) {
+        try {
+          win.opener = null;
+        } catch {
+          // ignore cross-origin restrictions
+        }
+        opened++;
+      }
     }
 
     if (opened < activePortals.length) {
+      const blocked = activePortals.length - opened;
       showToast(
-        `Tu navegador bloqueó ${activePortals.length - opened} pestañas emergentes. Puedes abrirlos abajo en 1 clic o permitir pop-ups para 3DHub.`,
+        `Se ${opened === 1 ? 'abrió 1 pestaña' : `abrieron ${opened} pestañas`} y el navegador bloqueó ${blocked}. Permite pop-ups para 3DHub o usa los accesos directos de abajo.`,
         'warning'
       );
     } else {
@@ -78,6 +87,8 @@ export function MultiPortalSearch({ shortcuts, onQuickCaptureUrl }: MultiPortalS
     onQuickCaptureUrl(trimmed);
     setCaptureUrl('');
   };
+
+  const activeSearchTerm = query.trim() || recentQuery;
 
   return (
     <section className="space-y-4">
@@ -126,7 +137,7 @@ export function MultiPortalSearch({ shortcuts, onQuickCaptureUrl }: MultiPortalS
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Ej: soporte auriculares, gridfinity 2x3, maceta geométrica..."
-              className="input-field pl-10 py-2.5 text-sm sm:text-base"
+              className="input-field pl-10 pr-3.5 py-2.5 text-sm sm:text-base"
             />
           </div>
           <button type="submit" className="btn-primary py-2.5 px-5 shrink-0">
@@ -159,19 +170,24 @@ export function MultiPortalSearch({ shortcuts, onQuickCaptureUrl }: MultiPortalS
           })}
         </div>
 
-        {(query.trim() || recentQuery) && (
+        {activeSearchTerm && (
           <div className="mt-4 pt-3.5 border-t border-surface-200/70 dark:border-surface-700/60">
             <p className="text-xs text-ink-400 mb-2">
-              Abrir búsqueda directa para <strong className="text-ink-700 dark:text-ink-200">“{query.trim() || recentQuery}”</strong>:
+              Abrir búsqueda directa en 1 clic para{' '}
+              <strong className="text-ink-700 dark:text-ink-200">“{activeSearchTerm}”</strong>:
             </p>
             <div className="flex flex-wrap gap-1.5">
               {searchablePortals.map((portal) => (
                 <a
                   key={portal.id}
-                  href={buildSearchUrl(portal.searchUrlTemplate || portal.baseUrl, query.trim() || recentQuery)}
+                  href={buildSearchUrl(portal.searchUrlTemplate || portal.baseUrl, activeSearchTerm)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-surface-100 dark:bg-surface-800 hover:bg-brand-500/15 hover:text-brand-500 px-2.5 py-1 text-xs font-medium text-ink-700 dark:text-ink-200 transition"
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                    portal.activeInSearch
+                      ? 'bg-brand-500/12 text-brand-600 dark:text-brand-300 border border-brand-500/25 hover:bg-brand-500/20'
+                      : 'bg-surface-100 dark:bg-surface-800 text-ink-700 dark:text-ink-200 hover:bg-brand-500/15 hover:text-brand-500'
+                  }`}
                 >
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: portal.color }} />
                   {portal.name}
@@ -195,7 +211,7 @@ export function MultiPortalSearch({ shortcuts, onQuickCaptureUrl }: MultiPortalS
           type="text"
           value={captureUrl}
           onChange={(e) => setCaptureUrl(e.target.value)}
-          placeholder="Pega una URL de Printables, MakerWorld, Thingiverse, Thangs, Cults3D..."
+          placeholder="Pega una URL de Printables, MakerWorld, Creality Cloud, Thingiverse, Thangs..."
           className="input-field flex-1 py-1.5"
         />
         <button type="submit" disabled={!captureUrl.trim()} className="btn-secondary py-1.5 shrink-0">

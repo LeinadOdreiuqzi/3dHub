@@ -62,8 +62,11 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
     }
   };
 
-  // Global paste listener for Ctrl+V image capture
+  // Global paste listener for Ctrl+V image capture + Escape to close
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
     const onPaste = async (e: ClipboardEvent) => {
       const items = e.clipboardData?.items;
       if (!items) return;
@@ -82,9 +85,13 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
         }
       }
     };
+    window.addEventListener('keydown', onKeyDown);
     window.addEventListener('paste', onPaste);
-    return () => window.removeEventListener('paste', onPaste);
-  }, [showToast]);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('paste', onPaste);
+    };
+  }, [onClose, showToast]);
 
   const handleImageUpload = async (file: File | undefined) => {
     if (!file) return;
@@ -162,7 +169,12 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="card-surface w-full max-w-xl my-auto overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-surface-200 dark:border-surface-700/70">
           <div className="flex items-center gap-2">
@@ -198,7 +210,7 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
               type="text"
               value={url}
               onChange={(e) => handleUrlChange(e.target.value)}
-              placeholder="https://www.printables.com/model/... o makerworld.com/..."
+              placeholder="https://printables.com/model/..., makerworld.com/..., crealitycloud.com/..."
               className="input-field"
               autoFocus
             />

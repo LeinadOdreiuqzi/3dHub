@@ -3,6 +3,7 @@ import {
   Box,
   CheckSquare,
   Clipboard,
+  ExternalLink,
   FileText,
   ImagePlus,
   Link2,
@@ -79,6 +80,28 @@ export function ProjectDetailDrawer({
     setEstimatedMinutes(project.estimatedMinutes ? String(project.estimatedMinutes) : '');
     setEstimatedGrams(project.estimatedGrams ? String(project.estimatedGrams) : '');
   }, [project]);
+
+  // Escape key closes drawer
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  const isDirty =
+    title !== project.title ||
+    description !== project.description ||
+    status !== project.status ||
+    priority !== project.priority ||
+    tagsText !== project.tags.join(', ') ||
+    designer !== (project.designer ?? '') ||
+    license !== (project.license ?? '') ||
+    targetPrinterId !== (project.targetPrinterId ?? '') ||
+    estimatedMinutes !== (project.estimatedMinutes ? String(project.estimatedMinutes) : '') ||
+    estimatedGrams !== (project.estimatedGrams ? String(project.estimatedGrams) : '') ||
+    materials.join(',') !== project.materials.join(',');
 
   // Ctrl+V paste cover image directly into open project drawer
   useEffect(() => {
@@ -199,6 +222,18 @@ export function ProjectDetailDrawer({
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
+            {targetPrinter?.webUrl && (
+              <a
+                href={targetPrinter.webUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary text-xs py-1 px-2.5 mr-1"
+                title={`Abrir interfaz web de ${targetPrinter.name}`}
+              >
+                <ExternalLink className="h-3.5 w-3.5 text-brand-500" />
+                <span className="hidden sm:inline">Panel impresora</span>
+              </a>
+            )}
             <button
               type="button"
               onClick={handleDeleteProject}
@@ -462,7 +497,12 @@ export function ProjectDetailDrawer({
                   />
                 </div>
 
-                <div className="flex justify-end">
+                <div className="flex items-center justify-end gap-2">
+                  {isDirty && (
+                    <span className="text-[11px] font-medium text-amber-500">
+                      Cambios sin guardar
+                    </span>
+                  )}
                   <button type="submit" className="btn-primary text-xs py-1.5">
                     <Save className="h-3.5 w-3.5" />
                     Guardar cambios

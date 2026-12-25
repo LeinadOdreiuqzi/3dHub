@@ -15,6 +15,7 @@ export interface PlatformMeta {
 export const PLATFORM_META: Record<PlatformId, PlatformMeta> = {
   printables: { id: 'printables', label: 'Printables', color: '#fa6831', badgeBg: 'bg-orange-500/15 text-orange-500 border-orange-500/25' },
   makerworld: { id: 'makerworld', label: 'MakerWorld', color: '#00ae42', badgeBg: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/25' },
+  crealitycloud: { id: 'crealitycloud', label: 'Creality Cloud', color: '#0ea5e9', badgeBg: 'bg-sky-500/15 text-sky-500 border-sky-500/25' },
   thingiverse: { id: 'thingiverse', label: 'Thingiverse', color: '#248bfb', badgeBg: 'bg-blue-500/15 text-blue-500 border-blue-500/25' },
   thangs: { id: 'thangs', label: 'Thangs', color: '#7c3aed', badgeBg: 'bg-violet-500/15 text-violet-400 border-violet-500/25' },
   cults3d: { id: 'cults3d', label: 'Cults3D', color: '#8b5cf6', badgeBg: 'bg-purple-500/15 text-purple-400 border-purple-500/25' },
@@ -125,6 +126,19 @@ export function parseModelUrl(rawInput: string): ParsedModelUrl {
       base.suggestedTitle = slugToTitle(m[3]) || `Modelo Printables #${m[2]}`;
       base.isModelPage = true;
       base.canonicalHref = u.origin + m[1];
+    }
+    return base;
+  }
+
+  if (host.includes('crealitycloud.com')) {
+    base.platform = 'crealitycloud';
+    const m = pathname.match(/\/model-detail\/([^/?#]+)/i);
+    if (m) {
+      base.isModelPage = true;
+      base.catalogId = m[1];
+      const slugMatch = m[1].match(/^[a-f0-9]{16,}$/i) ? null : m[1];
+      base.suggestedTitle = slugMatch ? slugToTitle(slugMatch) : `Modelo Creality Cloud`;
+      base.canonicalHref = `${u.origin}/model-detail/${m[1]}`;
     }
     return base;
   }

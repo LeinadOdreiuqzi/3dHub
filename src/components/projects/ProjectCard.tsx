@@ -98,7 +98,7 @@ export function ProjectCard({
         {files.length > 0 && (
           <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-surface-950/80 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-brand-300 border border-brand-500/30">
             <Box className="h-3 w-3" />
-            {files.length} {files.length === 1 ? '3D' : '3D'}
+            {files.length} {files.length === 1 ? 'archivo' : 'archivos'}
           </span>
         )}
       </div>

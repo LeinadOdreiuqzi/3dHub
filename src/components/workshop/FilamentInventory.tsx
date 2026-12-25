@@ -26,7 +26,8 @@ export function FilamentInventory({ filaments }: FilamentInventoryProps) {
     if (!cleanName) return;
     const now = new Date().toISOString();
     const initW = Math.max(1, Number(initialWeightG) || 1000);
-    const remW = Math.max(0, Number(remainingWeightG) || initW);
+    const remW =
+      remainingWeightG.trim() === '' ? initW : Math.max(0, Number(remainingWeightG) || 0);
 
     await db.filaments.add({
       id: createId(),

@@ -1,9 +1,13 @@
 import { lazy, Suspense, useState } from 'react';
 import {
   Box,
+  ChevronDown,
   Download,
+  ExternalLink,
   Eye,
   FileCode2,
+  FolderArchive,
+  Info,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -31,14 +35,16 @@ function detectFormat(filename: string): ModelFileFormat | null {
   if (lower.endsWith('.stl')) return 'stl';
   if (lower.endsWith('.3mf')) return '3mf';
   if (lower.endsWith('.gcode')) return 'gcode';
+  if (lower.endsWith('.cxprj')) return 'cxprj';
   return null;
 }
 
 export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabProps) {
   const [selectedFileId, setSelectedFileId] = useState<string | null>(
-    files.find((f) => f.format !== 'gcode')?.id ?? null
+    files.find((f) => f.format === 'stl' || f.format === '3mf')?.id ?? null
   );
   const [dragActive, setDragActive] = useState(false);
+  const [showCrealityTip, setShowCrealityTip] = useState(false);
   const { showToast } = useToast();
 
   const selectedFile = files.find((f) => f.id === selectedFileId) ?? null;
@@ -53,7 +59,10 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
     for (const file of incoming) {
       const format = detectFormat(file.name);
       if (!format) {
-        showToast(`Formato no soportado (${file.name}). Usa .stl, .3mf o .gcode.`, 'warning');
+        showToast(
+          `Formato no soportado (${file.name}). Usa .stl, .3mf, .cxprj o .gcode.`,
+          'warning'
+        );
         continue;
       }
 
@@ -68,7 +77,8 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
       if (format === 'gcode') {
         try {
           const headText = await file.slice(0, 64 * 1024).text();
-          const tailText = file.size > 64 * 1024 ? await file.slice(file.size - 32 * 1024).text() : '';
+          const tailText =
+            file.size > 64 * 1024 ? await file.slice(file.size - 32 * 1024).text() : '';
           gcodeMeta = parseGcodeHeader(`${headText}\n${tailText}`);
         } catch {
           // ignore gcode parse failures
@@ -89,7 +99,7 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
       });
       await db.projects.update(projectId, { updatedAt: now });
 
-      if (format !== 'gcode' && !firstPreviewableId) {
+      if ((format === 'stl' || format === '3mf') && !firstPreviewableId) {
         firstPreviewableId = id;
       }
       addedCount++;
@@ -126,6 +136,14 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
     showToast('Portada del proyecto actualizada desde el visor 3D.', 'success');
   };
 
+  const handleOpenInCrealityPrint = (file: ModelFile) => {
+    triggerFileDownload(file.blob, file.name);
+    showToast(
+      `Descargando "${file.name}". Si activaste "Abrir siempre" con Creality Print, se abrirá al instante.`,
+      'info'
+    );
+  };
+
   const handleDelete = async (file: ModelFile) => {
     await db.modelFiles.delete(file.id);
     if (selectedFileId === file.id) setSelectedFileId(null);
@@ -154,16 +172,18 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
         <div>
           <p className="text-sm font-semibold text-ink-900 dark:text-ink-100">
             Arrastra tus archivos <span className="text-brand-500">.stl</span>,{' '}
-            <span className="text-brand-500">.3mf</span> o <span className="text-brand-500">.gcode</span>
+            <span className="text-brand-500">.3mf</span>,{' '}
+            <span className="text-brand-500">.cxprj</span> o{' '}
+            <span className="text-brand-500">.gcode</span>
           </p>
           <p className="text-xs text-ink-400 mt-0.5">
-            Se guardan localmente en tu navegador (IndexedDB) y se previsualizan sin subir nada a servidores externos.
+            Se guardan localmente en tu navegador (IndexedDB), con vista previa 3D para .stl / .3mf y enlace directo a Creality Print.
           </p>
         </div>
         <input
           type="file"
           multiple
-          accept=".stl,.3mf,.gcode"
+          accept=".stl,.3mf,.cxprj,.gcode"
           className="hidden"
           onChange={(e) => {
             if (e.target.files) processFiles(e.target.files);
@@ -172,8 +192,38 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
         />
       </label>
 
+      {/* Collapsible Creality Print 2-step tip */}
+      <div className="rounded-xl border border-sky-500/25 bg-sky-500/[0.06] overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowCrealityTip((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-sky-600 dark:text-sky-300 cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2">
+            <Info className="h-3.5 w-3.5 shrink-0" />
+            ¿Cómo abrir archivos directo en Creality Print en 1 clic?
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform ${showCrealityTip ? 'rotate-180' : ''}`}
+          />
+        </button>
+        {showCrealityTip && (
+          <div className="px-3.5 pb-3 pt-1 text-xs text-ink-600 dark:text-ink-300 space-y-1.5 border-t border-sky-500/15">
+            <p>
+              <strong>1. En Windows:</strong> haz clic derecho en cualquier archivo <code>.stl</code>, <code>.3mf</code> o <code>.cxprj</code> → <em>Abrir con → Elegir otra aplicación → Creality Print → Siempre</em>.
+            </p>
+            <p>
+              <strong>2. En Chrome / Edge:</strong> pulsa <em>“Abrir en Creality Print”</em> aquí abajo; en el menú de la descarga (arriba a la derecha) haz clic derecho sobre el archivo y activa <strong>“Abrir siempre archivos de este tipo”</strong>.
+            </p>
+            <p className="text-[11px] text-ink-400">
+              A partir de ese momento, cada vez que pulses el botón, el archivo se abrirá automáticamente en Creality Print.
+            </p>
+          </div>
+        )}
+      </div>
+
       {/* Lazy 3D Viewer */}
-      {selectedFile && selectedFile.format !== 'gcode' && (
+      {selectedFile && (selectedFile.format === 'stl' || selectedFile.format === '3mf') && (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-ink-700 dark:text-ink-200 truncate">
@@ -214,10 +264,11 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
           {files.map((file) => {
             const isSelected = selectedFile?.id === file.id;
             const is3d = file.format === 'stl' || file.format === '3mf';
+            const isCxprj = file.format === 'cxprj';
             return (
               <div
                 key={file.id}
-                className={`rounded-xl border p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition ${
+                className={`rounded-xl border p-3 flex flex-col gap-2.5 transition ${
                   isSelected
                     ? 'border-brand-500 bg-brand-500/[0.06]'
                     : 'border-surface-200 dark:border-surface-700/70 bg-white dark:bg-surface-900'
@@ -225,14 +276,26 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
               >
                 <div className="flex items-start gap-2.5 min-w-0">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-100 dark:bg-surface-800 text-brand-500 shrink-0">
-                    {is3d ? <Box className="h-4 w-4" /> : <FileCode2 className="h-4 w-4" />}
+                    {is3d ? (
+                      <Box className="h-4 w-4" />
+                    ) : isCxprj ? (
+                      <FolderArchive className="h-4 w-4 text-sky-500" />
+                    ) : (
+                      <FileCode2 className="h-4 w-4" />
+                    )}
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="text-sm font-semibold text-ink-900 dark:text-ink-50 truncate">
                       {file.name}
                     </div>
                     <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-400">
-                      <span className="uppercase font-semibold text-brand-500">{file.format}</span>
+                      <span
+                        className={`uppercase font-semibold ${
+                          isCxprj ? 'text-sky-500' : 'text-brand-500'
+                        }`}
+                      >
+                        {isCxprj ? 'Creality Print (.cxprj)' : file.format}
+                      </span>
                       <span>{formatBytes(file.sizeBytes)}</span>
                       {file.dimensions && (
                         <span>
@@ -253,7 +316,7 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center justify-end gap-1.5 pt-2 border-t border-surface-100 dark:border-surface-800">
                   {is3d && (
                     <button
                       type="button"
@@ -261,14 +324,23 @@ export function ProjectFilesTab({ projectId, files, printer }: ProjectFilesTabPr
                       className="btn-secondary text-xs py-1 px-2.5"
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      {isSelected ? 'Cerrando' : 'Ver 3D'}
+                      {isSelected ? 'Ocultar 3D' : 'Ver 3D'}
                     </button>
                   )}
                   <button
                     type="button"
+                    onClick={() => handleOpenInCrealityPrint(file)}
+                    className="btn-primary text-xs py-1 px-2.5"
+                    title="Descarga el archivo para abrirlo automáticamente en Creality Print"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Abrir en Creality Print
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => triggerFileDownload(file.blob, file.name)}
                     className="btn-ghost p-1.5"
-                    title="Descargar archivo"
+                    title="Descargar copia"
                   >
                     <Download className="h-4 w-4" />
                   </button>

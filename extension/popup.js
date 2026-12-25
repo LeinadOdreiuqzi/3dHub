@@ -3,7 +3,7 @@
  * Metadata extraction strategy adapted from Printventory (MIT License, Copyright (c) 2026 Printventory).
  */
 
-const DEFAULT_APP_URL = 'http://localhost:5173';
+const DEFAULT_APP_URL = 'https://3dhub-ivory.vercel.app';
 
 function extractPageMetadataInTab() {
   const getMeta = (attr, val) => {
@@ -41,7 +41,12 @@ function extractPageMetadataInTab() {
 
   return {
     url: window.location.href,
-    title: title.replace(/\s*[|–·-]\s*(Printables|MakerWorld|Thingiverse|Thangs|Cults3D|MyMiniFactory).*$/i, '').trim(),
+    title: title
+      .replace(
+        /\s*[|–·-]\s*(Printables|MakerWorld|Creality\s*Cloud|Thingiverse|Thangs|Cults3D|MyMiniFactory).*$/i,
+        ''
+      )
+      .trim(),
     designer: designer.trim(),
     license: license.trim(),
     notes: notes.slice(0, 300).trim(),
