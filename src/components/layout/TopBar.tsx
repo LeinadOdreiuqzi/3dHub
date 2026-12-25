@@ -1,9 +1,10 @@
-import { Box, Download, Moon, Plus, Search, Sun } from 'lucide-react';
+import { BookOpen, Box, Download, Moon, Plus, Search, Sun } from 'lucide-react';
 import type { ThemeMode } from '../../hooks/useTheme';
 import type { NavSection } from './Sidebar';
 
 interface TopBarProps {
   activeSection: NavSection;
+  onChangeSection: (section: NavSection) => void;
   globalQuery: string;
   onGlobalQueryChange: (value: string) => void;
   onNewProject: () => void;
@@ -25,10 +26,15 @@ const SECTION_TITLES: Record<NavSection, { title: string; subtitle: string }> = 
     title: 'Herramientas de Taller',
     subtitle: 'Costos de impresión, inventario de filamentos, impresoras y estadísticas',
   },
+  tutorial: {
+    title: 'Tutorial y Guía de Uso',
+    subtitle: 'Aprende paso a paso cómo aprovechar cada herramienta de 3DHub',
+  },
 };
 
 export function TopBar({
   activeSection,
+  onChangeSection,
   globalQuery,
   onGlobalQueryChange,
   onNewProject,
@@ -66,6 +72,16 @@ export function TopBar({
               />
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={() => onChangeSection('tutorial')}
+            className={`btn-ghost lg:hidden p-2 ${activeSection === 'tutorial' ? 'text-brand-500' : ''}`}
+            title="Tutorial y guía de uso"
+            aria-label="Tutorial y guía de uso"
+          >
+            <BookOpen className="h-4 w-4" />
+          </button>
 
           <button
             type="button"

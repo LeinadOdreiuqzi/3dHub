@@ -21,6 +21,7 @@ import { CostCalculator } from './components/workshop/CostCalculator';
 import { FilamentInventory } from './components/workshop/FilamentInventory';
 import { PrinterProfiles } from './components/workshop/PrinterProfiles';
 import { WorkshopStats } from './components/workshop/WorkshopStats';
+import { TutorialView } from './components/tutorial/TutorialView';
 import type { ProjectStatus } from './types/models';
 
 type WorkshopTab = 'calculator' | 'filaments' | 'printers' | 'stats';
@@ -214,6 +215,7 @@ function AppShell() {
       <div className="flex-1 flex flex-col min-w-0">
         <TopBar
           activeSection={activeSection}
+          onChangeSection={setActiveSection}
           globalQuery={filters.query}
           onGlobalQueryChange={(query) => setFilters((prev) => ({ ...prev, query }))}
           onNewProject={() => openQuickCreate(null)}
@@ -264,7 +266,7 @@ function AppShell() {
                 />
               )}
             </>
-          ) : (
+          ) : activeSection === 'workshop' ? (
             <div className="space-y-5">
               <div className="flex flex-wrap gap-2">
                 {workshopTabs.map((t) => {
@@ -297,6 +299,12 @@ function AppShell() {
                 <WorkshopStats projects={projects} logs={logs} filaments={filaments} />
               )}
             </div>
+          ) : (
+            <TutorialView
+              onNavigate={setActiveSection}
+              onNewProject={() => openQuickCreate(null)}
+              onOpenBackup={() => setBackupModalOpen(true)}
+            />
           )}
         </main>
       </div>

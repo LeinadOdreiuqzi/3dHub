@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Box,
   Compass,
   Download,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import type { ThemeMode } from '../../hooks/useTheme';
 
-export type NavSection = 'hub' | 'projects' | 'workshop';
+export type NavSection = 'hub' | 'projects' | 'workshop' | 'tutorial';
 
 interface SidebarProps {
   activeSection: NavSection;
@@ -63,6 +64,12 @@ export function Sidebar({
       description: 'Costos, bobinas y stats',
       icon: Wrench,
       badge: counts.filaments,
+    },
+    {
+      id: 'tutorial',
+      label: 'Tutorial',
+      description: 'Guía paso a paso',
+      icon: BookOpen,
     },
   ];
 
