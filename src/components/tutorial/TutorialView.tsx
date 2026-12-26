@@ -183,7 +183,7 @@ export function TutorialView({ onNavigate, onNewProject, onOpenBackup }: Tutoria
       icon: Wrench,
       highlights: [
         'En la pestaña "Bitácora" anota resultado (Éxito/Parcial/Falló), material, boquilla, capa, relleno, soportes, tiempo, gramos y notas; si eliges una bobina, descuenta los gramos automáticamente.',
-        'En Taller tienes Calculadora de costos (filamento + luz + margen de fallos + ganancia), Inventario de filamentos, Impresoras y Estadísticas.',
+        'En Taller tienes Calculadora de costos (filamento + luz + margen de fallos + ganancia), Filamentos con catálogo oficial de 12 marcas (Printalot, Filanova, Grilon3, GST3D, Makerton, FilAr, Creality, Elegoo, Bambu Lab, eSUN) y muestras visuales Silk/Mate/Bicolor, Impresoras y Estadísticas.',
         'En "Respaldo y datos locales" descarga copias en .json (rápida) o .zip (con todos tus archivos .stl/.3mf/.cxprj/.gcode) y restáuralas con opción Fusionar o Reemplazar.',
         'Para capturar páginas 3D en 1 clic desde Chrome/Edge, carga la carpeta extension/ del repositorio en chrome://extensions (Modo desarrollador → Cargar descomprimida); ya apunta a tu web en Vercel.',
       ],

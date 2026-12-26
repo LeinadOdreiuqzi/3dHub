@@ -11,6 +11,7 @@ import {
   type PrintLogEntry,
   type PrintOutcome,
 } from '../../types/models';
+import { FilamentSwatch } from '../workshop/FilamentSwatch';
 
 interface ProjectPrintLogTabProps {
   projectId: string;
@@ -303,12 +304,15 @@ export function ProjectPrintLogTab({
                       {formatShortDate(entry.date)}
                     </span>
                     {spool && (
-                      <span className="inline-flex items-center gap-1 text-xs text-ink-600 dark:text-ink-300">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full border border-white/20"
-                          style={{ backgroundColor: spool.colorHex }}
+                      <span className="inline-flex items-center gap-1.5 text-xs text-ink-600 dark:text-ink-300">
+                        <FilamentSwatch
+                          colorHex={spool.colorHex}
+                          secondaryColorHex={spool.secondaryColorHex}
+                          finish={spool.finish}
+                          size="sm"
+                          className="h-3.5 w-3.5"
                         />
-                        {spool.name}
+                        {spool.brand} · {spool.name}
                       </span>
                     )}
                     {printer && (

@@ -1,0 +1,285 @@
+import type { FilamentFinish, MaterialType } from '../types/models';
+
+export interface FilamentCatalogPreset {
+  id: string;
+  brand: string;
+  name: string;
+  material: MaterialType;
+  finish: FilamentFinish;
+  colorHex: string;
+  secondaryColorHex?: string;
+  line?: string;
+}
+
+export interface FilamentBrandInfo {
+  name: string;
+  origin: string;
+  summary: string;
+}
+
+export const FILAMENT_BRANDS: FilamentBrandInfo[] = [
+  { name: 'Filanova', origin: 'Argentina', summary: 'PLA High Speed, Matte y línea Chroma Silk' },
+  { name: 'Printalot', origin: 'Argentina', summary: 'PLA Biolimer, Metalizados, Fluo y PLA Art' },
+  { name: 'Grilon3', origin: 'Argentina', summary: 'PLA Boutique satinado y gama Especial Silk' },
+  { name: 'GST3D', origin: 'Argentina', summary: 'Cosmos PLA+, Black Edition Matte y Dual Silk' },
+  { name: 'Makerton', origin: 'Argentina', summary: 'PLA estándar, pasteles y tonos Fluo' },
+  { name: 'FilAr', origin: 'Argentina', summary: 'Paleta regional argentina PLA estándar y Mate' },
+  { name: 'Ender Fast', origin: 'Creality', summary: 'Creality Ender Fast PLA de alta velocidad' },
+  { name: 'Creality Hyper', origin: 'Creality', summary: 'Hyper PLA hasta 600 mm/s' },
+  { name: 'Soleyin', origin: 'Creality Ultra', summary: 'Soleyin Ultra PLA colores vibrantes y Mate' },
+  { name: 'Elegoo', origin: 'Global', summary: 'PLA Silk metalizado y Dual-Color Silk' },
+  { name: 'Bambu Lab', origin: 'Global', summary: 'PLA Basic y PLA Matte (tonos oficiales)' },
+  { name: 'eSUN', origin: 'Global', summary: 'PLA+, PLA Matte y eSilk' },
+];
+
+export const FILAMENT_CATALOG: FilamentCatalogPreset[] = [
+  // ===================== FILANOVA =====================
+  { id: 'filanova-apple-green', brand: 'Filanova', name: 'Apple green', material: 'PLA', finish: 'simple', colorHex: '#76c043' },
+  { id: 'filanova-verde', brand: 'Filanova', name: 'Verde', material: 'PLA', finish: 'simple', colorHex: '#1f8a4c' },
+  { id: 'filanova-amarillo-matte', brand: 'Filanova', name: 'Amarillo matte', material: 'PLA', finish: 'mate', colorHex: '#e6c84f' },
+  { id: 'filanova-black-apple-green', brand: 'Filanova', name: 'Black / Apple green', material: 'PLA', finish: 'bicolor', colorHex: '#18181b', secondaryColorHex: '#76c043' },
+  { id: 'filanova-violeta-matte', brand: 'Filanova', name: 'Violeta matte', material: 'PLA', finish: 'mate', colorHex: '#7b5ea7' },
+  { id: 'filanova-gris-matte', brand: 'Filanova', name: 'Gris matte', material: 'PLA', finish: 'mate', colorHex: '#8b9099' },
+  { id: 'filanova-urban-gray-matte', brand: 'Filanova', name: 'Urban Gray matte', material: 'PLA', finish: 'mate', colorHex: '#5c626d' },
+  { id: 'filanova-blanco-matte', brand: 'Filanova', name: 'Blanco matte', material: 'PLA', finish: 'mate', colorHex: '#f1f2ee' },
+  { id: 'filanova-negro-matte', brand: 'Filanova', name: 'Negro matte', material: 'PLA', finish: 'mate', colorHex: '#1c1e22' },
+  { id: 'filanova-silk-amarillo', brand: 'Filanova', name: 'Chroma Silk Amarillo', material: 'PLA', finish: 'silk', colorHex: '#eab308', line: 'Chroma Silk' },
+  { id: 'filanova-silk-azul', brand: 'Filanova', name: 'Chroma Silk Azul', material: 'PLA', finish: 'silk', colorHex: '#2563eb', line: 'Chroma Silk' },
+  { id: 'filanova-silk-rojo', brand: 'Filanova', name: 'Chroma Silk Rojo', material: 'PLA', finish: 'silk', colorHex: '#dc2626', line: 'Chroma Silk' },
+  { id: 'filanova-silk-verde-oceano', brand: 'Filanova', name: 'Chroma Silk Verde Océano', material: 'PLA', finish: 'silk', colorHex: '#0d9488', line: 'Chroma Silk' },
+  { id: 'filanova-silk-dorado', brand: 'Filanova', name: 'Chroma Silk Dorado', material: 'PLA', finish: 'silk', colorHex: '#d4af37', line: 'Chroma Silk' },
+  { id: 'filanova-silk-plateado', brand: 'Filanova', name: 'Chroma Silk Plateado', material: 'PLA', finish: 'silk', colorHex: '#b8bec7', line: 'Chroma Silk' },
+  { id: 'filanova-silk-rojo-azul', brand: 'Filanova', name: 'Chroma Silk Rojo / Azul', material: 'PLA', finish: 'bicolor', colorHex: '#dc2626', secondaryColorHex: '#2563eb', line: 'Chroma Silk' },
+
+  // ===================== PRINTALOT =====================
+  { id: 'printalot-blanco', brand: 'Printalot', name: 'Blanco', material: 'PLA', finish: 'simple', colorHex: '#f8fafc' },
+  { id: 'printalot-blanco-calido', brand: 'Printalot', name: 'Blanco Cálido', material: 'PLA', finish: 'simple', colorHex: '#f3ebd8' },
+  { id: 'printalot-negro', brand: 'Printalot', name: 'Negro', material: 'PLA', finish: 'simple', colorHex: '#141518' },
+  { id: 'printalot-gris', brand: 'Printalot', name: 'Gris', material: 'PLA', finish: 'simple', colorHex: '#7d838c' },
+  { id: 'printalot-gris-claro', brand: 'Printalot', name: 'Gris Claro', material: 'PLA', finish: 'simple', colorHex: '#c5cbd3' },
+  { id: 'printalot-nafta-super', brand: 'Printalot', name: 'Nafta súper / Turquesa', material: 'PLA', finish: 'simple', colorHex: '#00a9a5' },
+  { id: 'printalot-acqua', brand: 'Printalot', name: 'Acqua', material: 'PLA', finish: 'simple', colorHex: '#5fd4c9' },
+  { id: 'printalot-celeste', brand: 'Printalot', name: 'Celeste', material: 'PLA', finish: 'simple', colorHex: '#4db8eb' },
+  { id: 'printalot-azul', brand: 'Printalot', name: 'Azul', material: 'PLA', finish: 'simple', colorHex: '#1d4ed8' },
+  { id: 'printalot-azul-pal', brand: 'Printalot', name: 'Azul PaL', material: 'PLA', finish: 'simple', colorHex: '#0f2d6b' },
+  { id: 'printalot-rojo', brand: 'Printalot', name: 'Rojo', material: 'PLA', finish: 'simple', colorHex: '#d62828' },
+  { id: 'printalot-naranja', brand: 'Printalot', name: 'Naranja', material: 'PLA', finish: 'simple', colorHex: '#f97316' },
+  { id: 'printalot-amarillo', brand: 'Printalot', name: 'Amarillo', material: 'PLA', finish: 'simple', colorHex: '#facc15' },
+  { id: 'printalot-verde', brand: 'Printalot', name: 'Verde', material: 'PLA', finish: 'simple', colorHex: '#16a34a' },
+  { id: 'printalot-verde-manzana', brand: 'Printalot', name: 'Verde Manzana', material: 'PLA', finish: 'simple', colorHex: '#84cc16' },
+  { id: 'printalot-verde-ninja', brand: 'Printalot', name: 'Verde Ninja', material: 'PLA', finish: 'simple', colorHex: '#2f5d3a' },
+  { id: 'printalot-rosa', brand: 'Printalot', name: 'Rosa', material: 'PLA', finish: 'simple', colorHex: '#f472b6' },
+  { id: 'printalot-fucsia', brand: 'Printalot', name: 'Fucsia', material: 'PLA', finish: 'simple', colorHex: '#db2777' },
+  { id: 'printalot-violeta', brand: 'Printalot', name: 'Violeta', material: 'PLA', finish: 'simple', colorHex: '#7c3aed' },
+  { id: 'printalot-lila', brand: 'Printalot', name: 'Lila', material: 'PLA', finish: 'simple', colorHex: '#c084fc' },
+  { id: 'printalot-chocolate', brand: 'Printalot', name: 'Chocolate', material: 'PLA', finish: 'simple', colorHex: '#5c3a21' },
+  { id: 'printalot-piel', brand: 'Printalot', name: 'Piel', material: 'PLA', finish: 'simple', colorHex: '#e6be9a' },
+  { id: 'printalot-piedra', brand: 'Printalot', name: 'Piedra', material: 'PLA', finish: 'mate', colorHex: '#b4afa4' },
+  { id: 'printalot-plata-met', brand: 'Printalot', name: 'Plata Metalizado', material: 'PLA', finish: 'metalizado', colorHex: '#a8b0ba' },
+  { id: 'printalot-oro-met', brand: 'Printalot', name: 'Oro Metalizado', material: 'PLA', finish: 'metalizado', colorHex: '#d4a938' },
+  { id: 'printalot-cobre-met', brand: 'Printalot', name: 'Cobre Metalizado', material: 'PLA', finish: 'metalizado', colorHex: '#b86b3a' },
+  { id: 'printalot-cobalto-met', brand: 'Printalot', name: 'Cobalto Metalizado', material: 'PLA', finish: 'metalizado', colorHex: '#2c5da9' },
+  { id: 'printalot-uva-met', brand: 'Printalot', name: 'Uva Metalizado', material: 'PLA', finish: 'metalizado', colorHex: '#6b3fa0' },
+  { id: 'printalot-militar-met', brand: 'Printalot', name: 'Verde Militar Metalizado', material: 'PLA', finish: 'metalizado', colorHex: '#4b5b3c' },
+  { id: 'printalot-amarillo-fluo', brand: 'Printalot', name: 'Amarillo Fluorescente', material: 'PLA', finish: 'fluo', colorHex: '#eaff00' },
+  { id: 'printalot-naranja-fluo', brand: 'Printalot', name: 'Naranja Fluorescente', material: 'PLA', finish: 'fluo', colorHex: '#ff5e00' },
+  { id: 'printalot-fucsia-fluo', brand: 'Printalot', name: 'Fucsia Fluorescente', material: 'PLA', finish: 'fluo', colorHex: '#ff1493' },
+  { id: 'printalot-azul-fluo', brand: 'Printalot', name: 'Azul Fluorescente', material: 'PLA', finish: 'fluo', colorHex: '#00b4ff' },
+
+  // ===================== GRILON3 =====================
+  { id: 'grilon3-acqua', brand: 'Grilon3', name: 'Acqua', material: 'PLA', finish: 'mate', colorHex: '#5ec9be', line: 'Boutique' },
+  { id: 'grilon3-arena', brand: 'Grilon3', name: 'Arena', material: 'PLA', finish: 'mate', colorHex: '#d8c5a3', line: 'Boutique' },
+  { id: 'grilon3-carbon', brand: 'Grilon3', name: 'Carbón', material: 'PLA', finish: 'mate', colorHex: '#25272b', line: 'Boutique' },
+  { id: 'grilon3-caribe', brand: 'Grilon3', name: 'Caribe', material: 'PLA', finish: 'mate', colorHex: '#1ca3b8', line: 'Boutique' },
+  { id: 'grilon3-chocolate', brand: 'Grilon3', name: 'Chocolate', material: 'PLA', finish: 'mate', colorHex: '#523426', line: 'Boutique' },
+  { id: 'grilon3-crema-cielo', brand: 'Grilon3', name: 'Crema del cielo', material: 'PLA', finish: 'mate', colorHex: '#8ecae6', line: 'Boutique' },
+  { id: 'grilon3-dulce-leche', brand: 'Grilon3', name: 'Dulce de leche', material: 'PLA', finish: 'mate', colorHex: '#b87d4b', line: 'Boutique' },
+  { id: 'grilon3-esmeralda', brand: 'Grilon3', name: 'Esmeralda', material: 'PLA', finish: 'mate', colorHex: '#158059', line: 'Boutique' },
+  { id: 'grilon3-frutilla', brand: 'Grilon3', name: 'Frutilla', material: 'PLA', finish: 'mate', colorHex: '#e05772', line: 'Boutique' },
+  { id: 'grilon3-lavanda', brand: 'Grilon3', name: 'Lavanda', material: 'PLA', finish: 'mate', colorHex: '#a58bd3', line: 'Boutique' },
+  { id: 'grilon3-perla', brand: 'Grilon3', name: 'Perla', material: 'PLA', finish: 'mate', colorHex: '#ece9e1', line: 'Boutique' },
+  { id: 'grilon3-rubi', brand: 'Grilon3', name: 'Rubí', material: 'PLA', finish: 'mate', colorHex: '#a81c36', line: 'Boutique' },
+  { id: 'grilon3-salmon', brand: 'Grilon3', name: 'Salmón', material: 'PLA', finish: 'mate', colorHex: '#f08a73', line: 'Boutique' },
+  { id: 'grilon3-verde-aviador', brand: 'Grilon3', name: 'Verde Aviador', material: 'PLA', finish: 'mate', colorHex: '#506246', line: 'Boutique' },
+  { id: 'grilon3-zafiro', brand: 'Grilon3', name: 'Zafiro', material: 'PLA', finish: 'mate', colorHex: '#1e428a', line: 'Boutique' },
+  { id: 'grilon3-silk-azabache', brand: 'Grilon3', name: 'Silk Azabache', material: 'PLA', finish: 'silk', colorHex: '#1e2026', line: 'Silk' },
+  { id: 'grilon3-silk-azul', brand: 'Grilon3', name: 'Silk Azul', material: 'PLA', finish: 'silk', colorHex: '#2563eb', line: 'Silk' },
+  { id: 'grilon3-silk-blanco-perla', brand: 'Grilon3', name: 'Silk Blanco Perla', material: 'PLA', finish: 'silk', colorHex: '#eef1f6', line: 'Silk' },
+  { id: 'grilon3-silk-cobre', brand: 'Grilon3', name: 'Silk Cobre', material: 'PLA', finish: 'silk', colorHex: '#c47244', line: 'Silk' },
+  { id: 'grilon3-silk-dorado', brand: 'Grilon3', name: 'Silk Dorado', material: 'PLA', finish: 'silk', colorHex: '#ddb343', line: 'Silk' },
+  { id: 'grilon3-silk-platino', brand: 'Grilon3', name: 'Silk Platino', material: 'PLA', finish: 'silk', colorHex: '#b4bcc6', line: 'Silk' },
+  { id: 'grilon3-silk-verde', brand: 'Grilon3', name: 'Silk Verde', material: 'PLA', finish: 'silk', colorHex: '#16a34a', line: 'Silk' },
+
+  // ===================== GST3D =====================
+  { id: 'gst3d-black', brand: 'GST3D', name: 'Black', material: 'PLA', finish: 'simple', colorHex: '#151619' },
+  { id: 'gst3d-white', brand: 'GST3D', name: 'White', material: 'PLA', finish: 'simple', colorHex: '#f8fafc' },
+  { id: 'gst3d-new-fuchsia', brand: 'GST3D', name: 'New fuchsia', material: 'PLA', finish: 'simple', colorHex: '#e11d74' },
+  { id: 'gst3d-space-grey', brand: 'GST3D', name: 'Space Grey', material: 'PLA', finish: 'simple', colorHex: '#6c737f' },
+  { id: 'gst3d-dark-blue', brand: 'GST3D', name: 'Dark Blue', material: 'PLA', finish: 'simple', colorHex: '#1d3b8b' },
+  { id: 'gst3d-sky-blue', brand: 'GST3D', name: 'Sky Blue', material: 'PLA', finish: 'simple', colorHex: '#38bdf8' },
+  { id: 'gst3d-yellow', brand: 'GST3D', name: 'Yellow', material: 'PLA', finish: 'simple', colorHex: '#facc15' },
+  { id: 'gst3d-orange', brand: 'GST3D', name: 'Orange', material: 'PLA', finish: 'simple', colorHex: '#f97316' },
+  { id: 'gst3d-bright-red', brand: 'GST3D', name: 'Bright Red', material: 'PLA', finish: 'simple', colorHex: '#dc2626' },
+  { id: 'gst3d-sea-green', brand: 'GST3D', name: 'Sea Green', material: 'PLA', finish: 'simple', colorHex: '#2ea89c' },
+  { id: 'gst3d-scallion-green', brand: 'GST3D', name: 'Scallion Green', material: 'PLA', finish: 'simple', colorHex: '#22a055' },
+  { id: 'gst3d-wine', brand: 'GST3D', name: 'Wine', material: 'PLA', finish: 'simple', colorHex: '#7c1c36' },
+  { id: 'gst3d-lavender-purple', brand: 'GST3D', name: 'Lavender Purple', material: 'PLA', finish: 'simple', colorHex: '#9d7cd8' },
+  { id: 'gst3d-latte', brand: 'GST3D', name: 'Latte', material: 'PLA', finish: 'simple', colorHex: '#c9ad93' },
+  { id: 'gst3d-translucent', brand: 'GST3D', name: 'Translucent', material: 'PLA', finish: 'translucido', colorHex: '#e2e8f0' },
+  { id: 'gst3d-matte-black', brand: 'GST3D', name: 'Black Matte', material: 'PLA', finish: 'mate', colorHex: '#1c1d20', line: 'Black Edition' },
+  { id: 'gst3d-matte-white', brand: 'GST3D', name: 'White Matte', material: 'PLA', finish: 'mate', colorHex: '#f1f3f5', line: 'Black Edition' },
+  { id: 'gst3d-matte-aluminio', brand: 'GST3D', name: 'Aluminio Matte', material: 'PLA', finish: 'mate', colorHex: '#9aa0a8', line: 'Black Edition' },
+  { id: 'gst3d-matte-army-green', brand: 'GST3D', name: 'Army Green Matte', material: 'PLA', finish: 'mate', colorHex: '#4f5d3e', line: 'Black Edition' },
+  { id: 'gst3d-matte-apple-green', brand: 'GST3D', name: 'Apple Green Matte', material: 'PLA', finish: 'mate', colorHex: '#84c94b', line: 'Black Edition' },
+  { id: 'gst3d-silk-gold', brand: 'GST3D', name: 'Silk Gold', material: 'PLA', finish: 'silk', colorHex: '#d4af37' },
+  { id: 'gst3d-silk-silver', brand: 'GST3D', name: 'Silk Silver', material: 'PLA', finish: 'silk', colorHex: '#b4bcc6' },
+  { id: 'gst3d-dual-black-red', brand: 'GST3D', name: 'Dual Black / Red', material: 'PLA', finish: 'bicolor', colorHex: '#18181b', secondaryColorHex: '#dc2626' },
+  { id: 'gst3d-dual-blue-magenta', brand: 'GST3D', name: 'Dual Blue / Magenta', material: 'PLA', finish: 'bicolor', colorHex: '#2563eb', secondaryColorHex: '#db2777' },
+  { id: 'gst3d-dual-black-green', brand: 'GST3D', name: 'Dual Black / Green', material: 'PLA', finish: 'bicolor', colorHex: '#18181b', secondaryColorHex: '#16a34a' },
+
+  // ===================== MAKERTON =====================
+  { id: 'makerton-amarillo', brand: 'Makerton', name: 'Amarillo', material: 'PLA', finish: 'simple', colorHex: '#f5c518' },
+  { id: 'makerton-rosa-pastel', brand: 'Makerton', name: 'Rosa pastel', material: 'PLA', finish: 'simple', colorHex: '#f3b6c8' },
+  { id: 'makerton-negro', brand: 'Makerton', name: 'Negro', material: 'PLA', finish: 'simple', colorHex: '#16171a' },
+  { id: 'makerton-blanco', brand: 'Makerton', name: 'Blanco', material: 'PLA', finish: 'simple', colorHex: '#f8fafc' },
+  { id: 'makerton-platinum-white', brand: 'Makerton', name: 'Platinum White', material: 'PLA', finish: 'simple', colorHex: '#e7eaee' },
+  { id: 'makerton-gris', brand: 'Makerton', name: 'Gris', material: 'PLA', finish: 'simple', colorHex: '#838994' },
+  { id: 'makerton-azul', brand: 'Makerton', name: 'Azul', material: 'PLA', finish: 'simple', colorHex: '#1e56c5' },
+  { id: 'makerton-acqua', brand: 'Makerton', name: 'Acqua / Turquesa', material: 'PLA', finish: 'simple', colorHex: '#2ec4b6' },
+  { id: 'makerton-rojo', brand: 'Makerton', name: 'Rojo', material: 'PLA', finish: 'simple', colorHex: '#d62828' },
+  { id: 'makerton-almond-purple', brand: 'Makerton', name: 'Almond Purple', material: 'PLA', finish: 'simple', colorHex: '#a389c9' },
+  { id: 'makerton-amarillo-fluo', brand: 'Makerton', name: 'Amarillo Fluo', material: 'PLA', finish: 'fluo', colorHex: '#e9ff1a' },
+  { id: 'makerton-verde-fluo', brand: 'Makerton', name: 'Verde Fluo', material: 'PLA', finish: 'fluo', colorHex: '#39ff14' },
+  { id: 'makerton-naranja-fluo', brand: 'Makerton', name: 'Naranja Fluo', material: 'PLA', finish: 'fluo', colorHex: '#ff6600' },
+  { id: 'makerton-rosa-fluo', brand: 'Makerton', name: 'Rosa Fluo', material: 'PLA', finish: 'fluo', colorHex: '#ff2a85' },
+
+  // ===================== FILAR =====================
+  { id: 'filar-celeste-cielo', brand: 'FilAr', name: 'Celeste cielo', material: 'PLA', finish: 'simple', colorHex: '#5bc0eb' },
+  { id: 'filar-blanco-antartida', brand: 'FilAr', name: 'Blanco Antártida', material: 'PLA', finish: 'simple', colorHex: '#f2f6fa' },
+  { id: 'filar-blanco-cuarzo', brand: 'FilAr', name: 'Blanco Cuarzo', material: 'PLA', finish: 'simple', colorHex: '#f6f3eb' },
+  { id: 'filar-negro-azabache', brand: 'FilAr', name: 'Negro Azabache', material: 'PLA', finish: 'simple', colorHex: '#141517' },
+  { id: 'filar-azul-francia', brand: 'FilAr', name: 'Azul Francia', material: 'PLA', finish: 'simple', colorHex: '#1c52b8' },
+  { id: 'filar-rojo-carreras', brand: 'FilAr', name: 'Rojo de Carreras', material: 'PLA', finish: 'simple', colorHex: '#cf1f26' },
+  { id: 'filar-amarillo-lirio', brand: 'FilAr', name: 'Amarillo Lirio', material: 'PLA', finish: 'simple', colorHex: '#f4c82c' },
+  { id: 'filar-mandarina', brand: 'FilAr', name: 'Mandarina', material: 'PLA', finish: 'simple', colorHex: '#f78c2a' },
+  { id: 'filar-naranja-tigre', brand: 'FilAr', name: 'Naranja Tigre', material: 'PLA', finish: 'simple', colorHex: '#e85d19' },
+  { id: 'filar-rosa-flamenco', brand: 'FilAr', name: 'Rosa Flamenco', material: 'PLA', finish: 'simple', colorHex: '#ef769b' },
+  { id: 'filar-violeta-jacaranda', brand: 'FilAr', name: 'Violeta Jacarandá', material: 'PLA', finish: 'simple', colorHex: '#7d5cc6' },
+  { id: 'filar-verde-filar', brand: 'FilAr', name: 'Verde FilAr', material: 'PLA', finish: 'simple', colorHex: '#1e9e5a' },
+  { id: 'filar-verde-manzana', brand: 'FilAr', name: 'Verde Manzana', material: 'PLA', finish: 'simple', colorHex: '#80c93a' },
+  { id: 'filar-verde-oliva', brand: 'FilAr', name: 'Verde Oliva', material: 'PLA', finish: 'simple', colorHex: '#636f3b' },
+  { id: 'filar-carpincho', brand: 'FilAr', name: 'Carpincho', material: 'PLA', finish: 'simple', colorHex: '#8d6646' },
+  { id: 'filar-tabaco', brand: 'FilAr', name: 'Tabaco', material: 'PLA', finish: 'simple', colorHex: '#6d472b' },
+  { id: 'filar-marron-oxido', brand: 'FilAr', name: 'Marrón Óxido', material: 'PLA', finish: 'simple', colorHex: '#8f3f26' },
+  { id: 'filar-gris-ceniza', brand: 'FilAr', name: 'Gris Ceniza', material: 'PLA', finish: 'simple', colorHex: '#a3a8b0' },
+  { id: 'filar-gris-pizarra', brand: 'FilAr', name: 'Gris Pizarra', material: 'PLA', finish: 'simple', colorHex: '#4c535e' },
+  { id: 'filar-piel', brand: 'FilAr', name: 'Piel', material: 'PLA', finish: 'simple', colorHex: '#e4ba95' },
+  { id: 'filar-dorado', brand: 'FilAr', name: 'Dorado', material: 'PLA', finish: 'metalizado', colorHex: '#d2a83c' },
+
+  // ===================== ENDER FAST (CREALITY) =====================
+  { id: 'enderfast-fire-red', brand: 'Ender Fast', name: 'Fire red', material: 'PLA', finish: 'simple', colorHex: '#d92323' },
+  { id: 'enderfast-grey', brand: 'Ender Fast', name: 'Grey', material: 'PLA', finish: 'simple', colorHex: '#8a9099' },
+  { id: 'enderfast-green', brand: 'Ender Fast', name: 'Green', material: 'PLA', finish: 'simple', colorHex: '#22a055' },
+  { id: 'enderfast-white', brand: 'Ender Fast', name: 'White', material: 'PLA', finish: 'simple', colorHex: '#f8fafc' },
+  { id: 'enderfast-platinum-white', brand: 'Ender Fast', name: 'Platinum White', material: 'PLA', finish: 'simple', colorHex: '#e6e8ec' },
+  { id: 'enderfast-skin', brand: 'Ender Fast', name: 'Skin', material: 'PLA', finish: 'simple', colorHex: '#e7be9c' },
+  { id: 'enderfast-black', brand: 'Ender Fast', name: 'Black', material: 'PLA', finish: 'simple', colorHex: '#15171b' },
+  { id: 'enderfast-silver', brand: 'Ender Fast', name: 'Silver', material: 'PLA', finish: 'metalizado', colorHex: '#b2b8c2' },
+  { id: 'enderfast-blue', brand: 'Ender Fast', name: 'Blue', material: 'PLA', finish: 'simple', colorHex: '#1f5cd1' },
+  { id: 'enderfast-light-blue', brand: 'Ender Fast', name: 'Light Blue', material: 'PLA', finish: 'simple', colorHex: '#56b4e9' },
+  { id: 'enderfast-orange', brand: 'Ender Fast', name: 'Orange', material: 'PLA', finish: 'simple', colorHex: '#f97316' },
+  { id: 'enderfast-purple', brand: 'Ender Fast', name: 'Purple', material: 'PLA', finish: 'simple', colorHex: '#7c3aed' },
+  { id: 'enderfast-pink', brand: 'Ender Fast', name: 'Pink', material: 'PLA', finish: 'simple', colorHex: '#f472b6' },
+
+  // ===================== CREALITY HYPER PLA =====================
+  { id: 'hyper-white', brand: 'Creality Hyper', name: 'White', material: 'PLA', finish: 'simple', colorHex: '#f8fafc' },
+  { id: 'hyper-black', brand: 'Creality Hyper', name: 'Black', material: 'PLA', finish: 'simple', colorHex: '#141518' },
+  { id: 'hyper-space-grey', brand: 'Creality Hyper', name: 'Space Grey', material: 'PLA', finish: 'simple', colorHex: '#6c727e' },
+  { id: 'hyper-ocean-blue', brand: 'Creality Hyper', name: 'Ocean Blue', material: 'PLA', finish: 'simple', colorHex: '#0077be' },
+  { id: 'hyper-red', brand: 'Creality Hyper', name: 'Red', material: 'PLA', finish: 'simple', colorHex: '#d92626' },
+  { id: 'hyper-rose-red', brand: 'Creality Hyper', name: 'Rose Red', material: 'PLA', finish: 'simple', colorHex: '#e11d64' },
+  { id: 'hyper-orange', brand: 'Creality Hyper', name: 'Orange', material: 'PLA', finish: 'simple', colorHex: '#ff6a13' },
+  { id: 'hyper-yellow', brand: 'Creality Hyper', name: 'Yellow', material: 'PLA', finish: 'simple', colorHex: '#facc15' },
+  { id: 'hyper-green', brand: 'Creality Hyper', name: 'Green', material: 'PLA', finish: 'simple', colorHex: '#16a34a' },
+  { id: 'hyper-skin', brand: 'Creality Hyper', name: 'Skin', material: 'PLA', finish: 'simple', colorHex: '#e6bc98' },
+
+  // ===================== SOLEYIN (CREALITY ULTRA) =====================
+  { id: 'soleyin-verdoso', brand: 'Soleyin', name: 'Verdoso (Greenery)', material: 'PLA', finish: 'simple', colorHex: '#6ea858' },
+  { id: 'soleyin-ash-green', brand: 'Soleyin', name: 'Ash Green', material: 'PLA', finish: 'mate', colorHex: '#8ba38d' },
+  { id: 'soleyin-mint-green', brand: 'Soleyin', name: 'Mint Green', material: 'PLA', finish: 'simple', colorHex: '#7adcb8' },
+  { id: 'soleyin-white', brand: 'Soleyin', name: 'White', material: 'PLA', finish: 'simple', colorHex: '#f7f8fa' },
+  { id: 'soleyin-black', brand: 'Soleyin', name: 'Black', material: 'PLA', finish: 'simple', colorHex: '#181a1e' },
+  { id: 'soleyin-grey', brand: 'Soleyin', name: 'Grey', material: 'PLA', finish: 'simple', colorHex: '#8c929c' },
+  { id: 'soleyin-ocean-blue', brand: 'Soleyin', name: 'Ocean Blue', material: 'PLA', finish: 'simple', colorHex: '#1c7ed6' },
+  { id: 'soleyin-pineapple-yellow', brand: 'Soleyin', name: 'Pineapple Yellow', material: 'PLA', finish: 'simple', colorHex: '#f7d147' },
+  { id: 'soleyin-strawberry-milk', brand: 'Soleyin', name: 'Strawberry Milk', material: 'PLA', finish: 'simple', colorHex: '#f29cb0' },
+  { id: 'soleyin-almond-purple', brand: 'Soleyin', name: 'Almond Purple', material: 'PLA', finish: 'simple', colorHex: '#b39cd0' },
+  { id: 'soleyin-orange', brand: 'Soleyin', name: 'Orange', material: 'PLA', finish: 'simple', colorHex: '#f97316' },
+  { id: 'soleyin-matte-white', brand: 'Soleyin', name: 'Matte White', material: 'PLA', finish: 'mate', colorHex: '#f0f1ed' },
+  { id: 'soleyin-matte-black', brand: 'Soleyin', name: 'Matte Black', material: 'PLA', finish: 'mate', colorHex: '#202226' },
+
+  // ===================== ELEGOO =====================
+  { id: 'elegoo-silk-red', brand: 'Elegoo', name: 'Silk Red', material: 'PLA', finish: 'silk', colorHex: '#c82333' },
+  { id: 'elegoo-silk-mint-green', brand: 'Elegoo', name: 'Silk Mint green', material: 'PLA', finish: 'silk', colorHex: '#5fd4a7' },
+  { id: 'elegoo-silk-copper', brand: 'Elegoo', name: 'Silk Copper', material: 'PLA', finish: 'silk', colorHex: '#c67343' },
+  { id: 'elegoo-silk-coral-pink', brand: 'Elegoo', name: 'Silk Coral pink', material: 'PLA', finish: 'silk', colorHex: '#f07484' },
+  { id: 'elegoo-silk-holly-green', brand: 'Elegoo', name: 'Silk Holly green', material: 'PLA', finish: 'silk', colorHex: '#187a42' },
+  { id: 'elegoo-silk-gold', brand: 'Elegoo', name: 'Silk Gold', material: 'PLA', finish: 'silk', colorHex: '#dfb642' },
+  { id: 'elegoo-silk-silver', brand: 'Elegoo', name: 'Silk Silver', material: 'PLA', finish: 'silk', colorHex: '#b6bec8' },
+  { id: 'elegoo-silk-white', brand: 'Elegoo', name: 'Silk White', material: 'PLA', finish: 'silk', colorHex: '#edf1f5' },
+  { id: 'elegoo-silk-black', brand: 'Elegoo', name: 'Silk Black', material: 'PLA', finish: 'silk', colorHex: '#20232a' },
+  { id: 'elegoo-silk-sky-blue', brand: 'Elegoo', name: 'Silk Sky Blue', material: 'PLA', finish: 'silk', colorHex: '#4da8e8' },
+  { id: 'elegoo-silk-sakura-pink', brand: 'Elegoo', name: 'Silk Sakura Pink', material: 'PLA', finish: 'silk', colorHex: '#f3acc3' },
+  { id: 'elegoo-silk-bluish-purple', brand: 'Elegoo', name: 'Silk Bluish Purple', material: 'PLA', finish: 'silk', colorHex: '#6a5acd' },
+  { id: 'elegoo-silk-red-green', brand: 'Elegoo', name: 'Silk Red / Green', material: 'PLA', finish: 'bicolor', colorHex: '#d62828', secondaryColorHex: '#16a34a' },
+  { id: 'elegoo-silk-blue-magenta', brand: 'Elegoo', name: 'Silk Blue / Magenta', material: 'PLA', finish: 'bicolor', colorHex: '#2563eb', secondaryColorHex: '#db2777' },
+  { id: 'elegoo-silk-black-red', brand: 'Elegoo', name: 'Silk Black / Red', material: 'PLA', finish: 'bicolor', colorHex: '#18181b', secondaryColorHex: '#dc2626' },
+  { id: 'elegoo-silk-black-purple', brand: 'Elegoo', name: 'Silk Black / Purple', material: 'PLA', finish: 'bicolor', colorHex: '#18181b', secondaryColorHex: '#7c3aed' },
+  { id: 'elegoo-silk-blue-green', brand: 'Elegoo', name: 'Silk Blue / Green', material: 'PLA', finish: 'bicolor', colorHex: '#1d4ed8', secondaryColorHex: '#16a34a' },
+  { id: 'elegoo-silk-yellow-purple', brand: 'Elegoo', name: 'Silk Yellow / Purple', material: 'PLA', finish: 'bicolor', colorHex: '#facc15', secondaryColorHex: '#7c3aed' },
+
+  // ===================== BAMBU LAB (Official Hex Codes) =====================
+  { id: 'bambu-jade-white', brand: 'Bambu Lab', name: 'Jade White', material: 'PLA', finish: 'simple', colorHex: '#ffffff', line: 'PLA Basic' },
+  { id: 'bambu-black', brand: 'Bambu Lab', name: 'Black', material: 'PLA', finish: 'simple', colorHex: '#141414', line: 'PLA Basic' },
+  { id: 'bambu-gray', brand: 'Bambu Lab', name: 'Gray', material: 'PLA', finish: 'simple', colorHex: '#8e9089', line: 'PLA Basic' },
+  { id: 'bambu-green', brand: 'Bambu Lab', name: 'Bambu Green', material: 'PLA', finish: 'simple', colorHex: '#00ae42', line: 'PLA Basic' },
+  { id: 'bambu-red', brand: 'Bambu Lab', name: 'Red', material: 'PLA', finish: 'simple', colorHex: '#c12e1f', line: 'PLA Basic' },
+  { id: 'bambu-orange', brand: 'Bambu Lab', name: 'Orange', material: 'PLA', finish: 'simple', colorHex: '#ff6a13', line: 'PLA Basic' },
+  { id: 'bambu-yellow', brand: 'Bambu Lab', name: 'Sunflower Yellow', material: 'PLA', finish: 'simple', colorHex: '#fec600', line: 'PLA Basic' },
+  { id: 'bambu-cobalt-blue', brand: 'Bambu Lab', name: 'Cobalt Blue', material: 'PLA', finish: 'simple', colorHex: '#0056b8', line: 'PLA Basic' },
+  { id: 'bambu-turquoise', brand: 'Bambu Lab', name: 'Turquoise', material: 'PLA', finish: 'simple', colorHex: '#00b1b7', line: 'PLA Basic' },
+  { id: 'bambu-purple', brand: 'Bambu Lab', name: 'Purple', material: 'PLA', finish: 'simple', colorHex: '#5e43b7', line: 'PLA Basic' },
+  { id: 'bambu-matte-ivory', brand: 'Bambu Lab', name: 'Ivory White Matte', material: 'PLA', finish: 'mate', colorHex: '#f4f3ee', line: 'PLA Matte' },
+  { id: 'bambu-matte-charcoal', brand: 'Bambu Lab', name: 'Charcoal Matte', material: 'PLA', finish: 'mate', colorHex: '#1c1c1e', line: 'PLA Matte' },
+  { id: 'bambu-matte-ash-gray', brand: 'Bambu Lab', name: 'Ash Gray Matte', material: 'PLA', finish: 'mate', colorHex: '#9b9ea0', line: 'PLA Matte' },
+  { id: 'bambu-matte-sakura', brand: 'Bambu Lab', name: 'Sakura Pink Matte', material: 'PLA', finish: 'mate', colorHex: '#e8afcf', line: 'PLA Matte' },
+  { id: 'bambu-matte-lilac', brand: 'Bambu Lab', name: 'Lilac Purple Matte', material: 'PLA', finish: 'mate', colorHex: '#ae96d4', line: 'PLA Matte' },
+  { id: 'bambu-matte-terracotta', brand: 'Bambu Lab', name: 'Terracotta Matte', material: 'PLA', finish: 'mate', colorHex: '#b15533', line: 'PLA Matte' },
+  { id: 'bambu-matte-grass-green', brand: 'Bambu Lab', name: 'Grass Green Matte', material: 'PLA', finish: 'mate', colorHex: '#61c680', line: 'PLA Matte' },
+  { id: 'bambu-matte-ice-blue', brand: 'Bambu Lab', name: 'Ice Blue Matte', material: 'PLA', finish: 'mate', colorHex: '#a3d8e1', line: 'PLA Matte' },
+  { id: 'bambu-matte-marine-blue', brand: 'Bambu Lab', name: 'Marine Blue Matte', material: 'PLA', finish: 'mate', colorHex: '#0078bf', line: 'PLA Matte' },
+  { id: 'bambu-matte-desert-tan', brand: 'Bambu Lab', name: 'Desert Tan Matte', material: 'PLA', finish: 'mate', colorHex: '#e8dbb7', line: 'PLA Matte' },
+
+  // ===================== eSUN =====================
+  { id: 'esun-cold-white', brand: 'eSUN', name: 'Cold White PLA+', material: 'PLA', finish: 'simple', colorHex: '#f6f8fa' },
+  { id: 'esun-black', brand: 'eSUN', name: 'Black PLA+', material: 'PLA', finish: 'simple', colorHex: '#16171a' },
+  { id: 'esun-grey', brand: 'eSUN', name: 'Grey PLA+', material: 'PLA', finish: 'simple', colorHex: '#848a94' },
+  { id: 'esun-fire-red', brand: 'eSUN', name: 'Fire Engine Red PLA+', material: 'PLA', finish: 'simple', colorHex: '#cf2229' },
+  { id: 'esun-peak-green', brand: 'eSUN', name: 'Peak Green PLA+', material: 'PLA', finish: 'simple', colorHex: '#2ca04c' },
+  { id: 'esun-blue', brand: 'eSUN', name: 'Blue PLA+', material: 'PLA', finish: 'simple', colorHex: '#1d5bbf' },
+  { id: 'esun-bone-white', brand: 'eSUN', name: 'Bone White PLA+', material: 'PLA', finish: 'simple', colorHex: '#e5dfd2' },
+  { id: 'esun-matte-black', brand: 'eSUN', name: 'Matte Black', material: 'PLA', finish: 'mate', colorHex: '#222428' },
+  { id: 'esun-matte-mint', brand: 'eSUN', name: 'Matte Mint Green', material: 'PLA', finish: 'mate', colorHex: '#93d5be' },
+  { id: 'esun-esilk-gold', brand: 'eSUN', name: 'eSilk Gold', material: 'PLA', finish: 'silk', colorHex: '#dab342' },
+  { id: 'esun-esilk-silver', brand: 'eSUN', name: 'eSilk Silver', material: 'PLA', finish: 'silk', colorHex: '#b8c0ca' },
+  { id: 'esun-esilk-copper', brand: 'eSUN', name: 'eSilk Copper', material: 'PLA', finish: 'silk', colorHex: '#c27042' },
+];
+
+export function getCatalogByBrand(brand: string): FilamentCatalogPreset[] {
+  const target = brand.trim().toLowerCase();
+  return FILAMENT_CATALOG.filter((item) => item.brand.toLowerCase() === target);
+}
+
+export function getAllCatalogBrandNames(): string[] {
+  return FILAMENT_BRANDS.map((b) => b.name);
+}

@@ -4,6 +4,15 @@ export type ProjectPriority = 'low' | 'medium' | 'high';
 
 export type MaterialType = 'PLA' | 'PETG' | 'TPU' | 'ABS' | 'ASA' | 'Resina' | 'Otro';
 
+export type FilamentFinish =
+  | 'simple'
+  | 'mate'
+  | 'silk'
+  | 'metalizado'
+  | 'bicolor'
+  | 'fluo'
+  | 'translucido';
+
 export type PlatformId =
   | 'printables'
   | 'makerworld'
@@ -129,12 +138,16 @@ export interface FilamentSpool {
   name: string;
   brand: string;
   material: MaterialType;
+  finish?: FilamentFinish;
   colorHex: string;
+  secondaryColorHex?: string;
   diameterMm: number;
   pricePerKg: number;
+  spoolCount?: number;
   initialWeightG: number;
   remainingWeightG: number;
   lowStockThresholdG: number;
+  catalogPresetId?: string;
   notes?: string;
   createdAt: string;
   updatedAt: string;
@@ -209,6 +222,16 @@ export const PROJECT_STATUSES: StatusColumnConfig[] = [
 ];
 
 export const MATERIALS: MaterialType[] = ['PLA', 'PETG', 'TPU', 'ABS', 'ASA', 'Resina', 'Otro'];
+
+export const FILAMENT_FINISHES: { id: FilamentFinish; label: string }[] = [
+  { id: 'simple', label: 'Simple' },
+  { id: 'mate', label: 'Mate' },
+  { id: 'silk', label: 'Silk' },
+  { id: 'metalizado', label: 'Metalizado' },
+  { id: 'bicolor', label: 'Bicolor / Dual' },
+  { id: 'fluo', label: 'Fluorescente' },
+  { id: 'translucido', label: 'Translúcido' },
+];
 
 export const PRIORITIES: { id: ProjectPriority; label: string; className: string }[] = [
   { id: 'high', label: 'Alta', className: 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/25' },

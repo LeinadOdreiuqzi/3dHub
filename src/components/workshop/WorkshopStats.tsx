@@ -24,9 +24,12 @@ export function WorkshopStats({ projects, logs, filaments }: WorkshopStatsProps)
   const totalGramsLogged = logs.reduce((acc, l) => acc + (l.gramsUsed || 0), 0);
 
   const estimatedSpend = filaments.reduce((acc, f) => {
-    const used = Math.max(0, f.initialWeightG - f.remainingWeightG);
+    const totalInitial = (f.initialWeightG || 1000) * Math.max(1, f.spoolCount ?? 1);
+    const used = Math.max(0, totalInitial - f.remainingWeightG);
     return acc + costForFilamentGrams(used, f.pricePerKg);
   }, 0);
+
+  const totalSpoolsCount = filaments.reduce((acc, f) => acc + (f.spoolCount ?? 1), 0);
 
   const materialCounts = MATERIALS.map((mat) => ({
     material: mat,
@@ -92,7 +95,8 @@ export function WorkshopStats({ projects, logs, filaments }: WorkshopStatsProps)
             {formatCurrency(estimatedSpend)}
           </div>
           <div className="text-[11px] text-ink-400">
-            {filaments.length} {filaments.length === 1 ? 'bobina' : 'bobinas'} en inventario
+            {filaments.length} {filaments.length === 1 ? 'referencia' : 'referencias'} · {totalSpoolsCount}{' '}
+            {totalSpoolsCount === 1 ? 'bobina' : 'bobinas'}
           </div>
         </div>
       </div>

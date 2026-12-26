@@ -3,6 +3,7 @@ import { buildSearchUrl, normalizeLicense, parseModelUrl } from '../urlExtractor
 import { classifyStlBuffer, looksLikeAsciiStl, normalsAreMissing, sanitizeStlBuffer } from '../stlSanity';
 import { calculatePrintCost, costForFilamentGrams } from '../filamentCost';
 import { parseGcodeHeader } from '../gcodeParser';
+import { FILAMENT_BRANDS, FILAMENT_CATALOG, getCatalogByBrand } from '../../data/filamentCatalog';
 
 describe('urlExtractor (ported from Printventory)', () => {
   it('detects MakerWorld URLs and extracts title and id', () => {
@@ -93,5 +94,36 @@ describe('filamentCost & gcodeParser', () => {
     expect(meta.filamentGrams).toBe(48.5);
     expect(meta.layerHeight).toBe(0.2);
     expect(meta.nozzleTemp).toBe(215);
+  });
+});
+
+describe('filamentCatalog (brand swatch database)', () => {
+  it('contains all key brands with valid hex colors, unique IDs, and dual colors for bicolor finishes', () => {
+    const brandNames = FILAMENT_BRANDS.map((b) => b.name);
+    for (const required of [
+      'Filanova',
+      'Printalot',
+      'Grilon3',
+      'GST3D',
+      'Makerton',
+      'FilAr',
+      'Ender Fast',
+      'Soleyin',
+      'Elegoo',
+      'Bambu Lab',
+    ]) {
+      expect(brandNames).toContain(required);
+      expect(getCatalogByBrand(required).length).toBeGreaterThan(0);
+    }
+
+    const ids = new Set<string>();
+    for (const item of FILAMENT_CATALOG) {
+      expect(ids.has(item.id)).toBe(false);
+      ids.add(item.id);
+      expect(item.colorHex).toMatch(/^#[0-9a-fA-F]{6}$/);
+      if (item.finish === 'bicolor') {
+        expect(item.secondaryColorHex).toMatch(/^#[0-9a-fA-F]{6}$/);
+      }
+    }
   });
 });
