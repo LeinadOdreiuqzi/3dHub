@@ -4,6 +4,7 @@ import { classifyStlBuffer, looksLikeAsciiStl, normalsAreMissing, sanitizeStlBuf
 import { calculatePrintCost, costForFilamentGrams } from '../filamentCost';
 import { parseGcodeHeader } from '../gcodeParser';
 import { FILAMENT_BRANDS, FILAMENT_CATALOG, getCatalogByBrand } from '../../data/filamentCatalog';
+import { detectModelFileFormat, suggestTitleFromFilename } from '../modelFiles';
 
 describe('urlExtractor (ported from Printventory)', () => {
   it('detects MakerWorld URLs and extracts title and id', () => {
@@ -125,5 +126,21 @@ describe('filamentCatalog (brand swatch database)', () => {
         expect(item.secondaryColorHex).toMatch(/^#[0-9a-fA-F]{6}$/);
       }
     }
+  });
+});
+
+describe('modelFiles helpers', () => {
+  it('detects supported 3D file formats and rejects unsupported extensions', () => {
+    expect(detectModelFileFormat('Right_Barrel.stl')).toBe('stl');
+    expect(detectModelFileFormat('PART.3MF')).toBe('3mf');
+    expect(detectModelFileFormat('benchy.gcode')).toBe('gcode');
+    expect(detectModelFileFormat('project.cxprj')).toBe('cxprj');
+    expect(detectModelFileFormat('photo.png')).toBeNull();
+  });
+
+  it('suggests clean project titles from 3D filenames', () => {
+    expect(suggestTitleFromFilename('Right_Barrel.stl')).toBe('Right Barrel');
+    expect(suggestTitleFromFilename('cable-clip_v2.3mf')).toBe('Cable clip v2');
+    expect(suggestTitleFromFilename('   my__model.GCODE')).toBe('My model');
   });
 });
