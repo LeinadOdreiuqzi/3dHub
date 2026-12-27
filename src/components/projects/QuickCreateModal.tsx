@@ -61,6 +61,7 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
   );
   const [coverDataUrl, setCoverDataUrl] = useState<string>('');
   const [coverUrlInput, setCoverUrlInput] = useState('');
+  const [coverUrlError, setCoverUrlError] = useState(false);
   const [attachedFiles, setAttachedFiles] = useState<QueuedModelFile[]>([]);
   const [fileDragActive, setFileDragActive] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -93,6 +94,7 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
           try {
             const compressed = await compressImageToDataUrl(blob);
             setCoverDataUrl(compressed);
+            setCoverUrlError(false);
             showToast('Portada pegada desde el portapapeles.', 'success');
           } catch {
             showToast('No se pudo leer la imagen pegada.', 'error');
@@ -114,6 +116,7 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
     try {
       const compressed = await compressImageToDataUrl(file);
       setCoverDataUrl(compressed);
+      setCoverUrlError(false);
       showToast('Portada cargada y optimizada.', 'success');
     } catch {
       showToast('No se pudo procesar la imagen.', 'error');
@@ -187,7 +190,8 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
         .map((t) => t.trim().replace(/^#/, ''))
         .filter(Boolean);
 
-      const finalCover = coverDataUrl || coverUrlInput.trim() || undefined;
+      const finalCover =
+        coverDataUrl || (!coverUrlError && coverUrlInput.trim() ? coverUrlInput.trim() : undefined);
 
       // Build ModelFile records before the IndexedDB transaction (G-code parsing is async)
       const modelFileRecords = await Promise.all(
@@ -411,18 +415,25 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
 
             <div className="flex flex-col sm:flex-row gap-3 items-stretch">
               <div className="relative h-28 sm:w-40 shrink-0 rounded-xl border border-dashed border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-950 overflow-hidden flex items-center justify-center">
-                {coverDataUrl || coverUrlInput.trim() ? (
+                {coverDataUrl || (coverUrlInput.trim() && !coverUrlError) ? (
                   <>
                     <img
                       src={coverDataUrl || coverUrlInput.trim()}
                       alt="Vista previa"
                       className="h-full w-full object-cover"
+                      onLoad={() => setCoverUrlError(false)}
+                      onError={() => {
+                        if (!coverDataUrl && coverUrlInput.trim()) {
+                          setCoverUrlError(true);
+                        }
+                      }}
                     />
                     <button
                       type="button"
                       onClick={() => {
                         setCoverDataUrl('');
                         setCoverUrlInput('');
+                        setCoverUrlError(false);
                       }}
                       className="absolute top-1.5 right-1.5 rounded-full bg-black/70 text-white p-1 hover:bg-rose-500 cursor-pointer"
                       title="Quitar portada"
@@ -430,6 +441,13 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
                       <X className="h-3 w-3" />
                     </button>
                   </>
+                ) : coverUrlError ? (
+                  <div className="flex flex-col items-center justify-center gap-1 p-2 text-center text-[11px] text-rose-500">
+                    <span className="font-semibold">URL no válida</span>
+                    <span className="text-[10px] text-ink-400 leading-tight">
+                      No es una imagen directa
+                    </span>
+                  </div>
                 ) : (
                   <label className="flex flex-col items-center justify-center gap-1 text-xs text-ink-400 cursor-pointer p-2 text-center hover:text-brand-500 transition">
                     <Upload className="h-4 w-4" />
@@ -448,13 +466,24 @@ export function QuickCreateModal({ initial, printers, onClose, onCreated }: Quic
                 <input
                   type="url"
                   value={coverUrlInput}
-                  onChange={(e) => setCoverUrlInput(e.target.value)}
-                  placeholder="O pega la URL de una imagen..."
-                  className="input-field text-xs"
+                  onChange={(e) => {
+                    setCoverUrlInput(e.target.value);
+                    setCoverUrlError(false);
+                  }}
+                  placeholder="O pega la URL directa de una imagen (.jpg, .png, .webp)..."
+                  className={`input-field text-xs ${
+                    coverUrlError ? 'border-rose-500 focus:border-rose-500' : ''
+                  }`}
                 />
-                <p className="text-[11px] text-ink-400">
-                  Consejo: haz clic derecho → “Copiar imagen” en Printables o MakerWorld y presiona <kbd className="rounded bg-surface-200 dark:bg-surface-800 px-1 py-0.5 text-[10px]">Ctrl+V</kbd> aquí.
-                </p>
+                {coverUrlError ? (
+                  <p className="text-[11px] text-rose-500 leading-snug">
+                    Esta URL no devolvió una imagen válida (parece una página web o bloquea carga externa). Haz clic derecho en la foto → “Copiar dirección de imagen” o “Copiar imagen” y presiona <kbd className="rounded bg-surface-200 dark:bg-surface-800 px-1 py-0.5 text-[10px] text-ink-700 dark:text-ink-200">Ctrl+V</kbd>.
+                  </p>
+                ) : (
+                  <p className="text-[11px] text-ink-400">
+                    Consejo: haz clic derecho → “Copiar imagen” en Printables o MakerWorld y presiona <kbd className="rounded bg-surface-200 dark:bg-surface-800 px-1 py-0.5 text-[10px]">Ctrl+V</kbd> aquí.
+                  </p>
+                )}
               </div>
             </div>
           </div>
